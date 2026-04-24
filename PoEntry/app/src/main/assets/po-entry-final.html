@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <title>PO Entry</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+        :root{
+          --bg:#f0f4ff;--surface:#ffffff;--surface2:#eaeffa;
+          --border:rgba(26,46,94,0.10);--border2:rgba(26,46,94,0.18);
+          --orange:#e8630a;--orange2:#ff8c42;
+          --navy:#1a2e5e;--navy2:#2d4a8a;--navy3:#0f1e3d;
+          --green:#0e9e6e;--red:#e03c3c;--grey:#6b7a99;
+          --text:#1a2e5e;--text2:#6b7a99;--text3:#aab4cc;
+          --gold:#d4860a;
+          --r:16px;--r2:12px;
+          --topbar-bg:linear-gradient(135deg,#0f1e3d 0%,#1a2e5e 60%,#2d4a8a 100%);
+          --btn-back-bg:rgba(26,46,94,0.08);--btn-back-color:#1a2e5e;
+          --card-shadow:0 2px 16px rgba(26,46,94,0.10);
+          --btn-primary:linear-gradient(135deg,var(--orange),var(--orange2));
+          --btn-primary-shadow:0 6px 20px rgba(232,99,10,0.30);
+          --btn-navy:linear-gradient(135deg,#1a2e5e,#2d4a8a);
+          --btn-navy-shadow:0 6px 20px rgba(26,46,94,0.35);
+          --btn-blue:linear-gradient(135deg,#e8630a,#ff8c42);
+          --btn-blue-shadow:0 6px 20px rgba(232,99,10,0.30);
+        }
+        body.dark{
+          --bg:#080c14;--surface:#0e1520;--surface2:#131c2e;
+          --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
+          --orange:#ff8c42;--orange2:#ffaa70;
+          --navy:#7fa4f5;--navy2:#a8c0f8;--navy3:#4a7af8;
+          --green:#10b981;--red:#ef4444;
+          --text:#f0f4ff;--text2:#8892a4;--text3:#4a5568;
+          --gold:#f59e0b;
+          --topbar-bg:linear-gradient(135deg,#020610 0%,#0e1520 60%,#131c2e 100%);
+          --btn-back-bg:rgba(255,255,255,0.07);--btn-back-color:#8892a4;
+          --card-shadow:none;
+          --btn-primary:linear-gradient(135deg,var(--orange),var(--orange2));
+          --btn-primary-shadow:0 6px 20px rgba(232,99,10,0.35);
+          --btn-navy:linear-gradient(135deg,#1d4ed8,#60a5fa);
+          --btn-navy-shadow:0 6px 20px rgba(30,78,216,0.40);
+          --btn-blue:linear-gradient(135deg,#ff8c42,#ffaa70);
+          --btn-blue-shadow:0 6px 20px rgba(232,99,10,0.35);
+        }
+
+        body{font-family:'DM Sans',sans-serif;background:var(--bg);min-height:100vh;display:flex;justify-content:center;overflow-x:hidden;transition:background 0.3s;}
+        #app{width:100%;max-width:430px;min-height:100vh;display:flex;flex-direction:column;position:relative;z-index:1;}
+
+        /* TOP BAR */
+        .topbar{padding:44px 20px 14px;}
+        .topbar-inner{background:var(--topbar-bg);border:none;border-radius:22px;padding:16px 20px;box-shadow:0 4px 24px rgba(15,30,61,0.35);}
+        .top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+        .theme-toggle{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.20);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;}
+        .step-badge{font-size:11px;font-weight:700;color:#fff;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);padding:3px 10px;border-radius:20px;}
+        .step-title{font-size:21px;font-weight:700;color:#ffffff;margin-bottom:12px;}
+        .stepper{display:flex;gap:5px;}
+        .s-dot{height:3px;border-radius:2px;flex:1;background:rgba(255,255,255,0.22);transition:all 0.4s;}
+        .s-dot.active{background:linear-gradient(90deg,var(--orange),var(--orange2));flex:2.5;}
+        .s-dot.done{background:var(--green);opacity:0.7;}
+
+        /* BODY */
+        .body{flex:1;overflow-y:auto;padding:8px 20px 160px;scrollbar-width:none;}
+        .body::-webkit-scrollbar{display:none;}
+
+        /* SECTION HEADER */
+        .sec-hdr{display:flex;align-items:center;gap:10px;margin:20px 0 16px;}
+        .sec-icon{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+        .sec-icon.blue{background:rgba(26,46,94,0.10);border:1px solid rgba(26,46,94,0.18);}
+        .sec-icon.orange{background:rgba(59,130,246,0.10);border:1px solid rgba(59,130,246,0.20);}
+        .sec-icon.green{background:rgba(14,158,110,0.10);border:1px solid rgba(14,158,110,0.20);}
+        .sec-icon.gold{background:rgba(212,134,10,0.10);border:1px solid rgba(212,134,10,0.20);}
+        .sec-lbl{font-size:15px;font-weight:700;color:var(--text);}
+
+        /* FIELDS */
+        .field{margin-bottom:20px;}
+        .field label{display:block;font-size:13px;font-weight:600;color:var(--text2);margin-bottom:8px;transition:color 0.2s;}
+        .field label .req{color:var(--red);margin-left:2px;}
+        .field:focus-within label{color:var(--orange);}
+        .inp-wrap{position:relative;}
+        .inp-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none;opacity:0.4;}
+        input,select,textarea{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:16px 18px;font-size:16px;color:var(--text);outline:none;font-family:'DM Sans',sans-serif;appearance:none;transition:border-color 0.25s,box-shadow 0.25s;}
+        input.ic,select.ic{padding-left:46px;}
+        input:focus,select:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,99,10,0.10);}
+        input.err{border-color:var(--red) !important;box-shadow:0 0 0 3px rgba(224,60,60,0.10) !important;}
+        input::placeholder,textarea::placeholder{color:var(--text3);}
+        select option{background:var(--surface);}
+        .err-msg{font-size:12px;color:var(--red);margin-top:5px;font-weight:500;}
+        .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+        .sel-arrow{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:10px;pointer-events:none;}
+        input[type="date"]{color:var(--text);}
+        input[type="date"]::-webkit-calendar-picker-indicator{opacity:0.5;cursor:pointer;}
+        body.dark input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1);}
+
+        /* YES/NO BUTTONS */
+        .yn-row{display:flex;gap:10px;margin-bottom:6px;}
+        .yn-btn{flex:1;padding:16px;border-radius:12px;font-size:15px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;border:1.5px solid;transition:all 0.2s;text-align:center;}
+        .yn-btn.yes{background:rgba(14,158,110,0.10);border-color:var(--green);color:var(--green);}
+        .yn-btn.yes.active{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 4px 14px rgba(14,158,110,0.25);}
+        .yn-btn.no{background:rgba(224,60,60,0.08);border-color:var(--red);color:var(--red);}
+        .yn-btn.no.active{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 4px 14px rgba(224,60,60,0.25);}
+
+        /* GST PILLS */
+        .gst-row{display:flex;gap:6px;}
+        .gst-pill{flex:1;padding:12px 4px;border-radius:10px;font-size:13px;font-weight:600;background:var(--surface2);color:var(--text2);border:1.5px solid var(--border);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;text-align:center;}
+        .gst-pill.active{background:var(--btn-primary);color:#fff;border-color:transparent;box-shadow:var(--btn-primary-shadow);}
+
+        /* BILL PREVIEW */
+        .bill-preview{background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-bottom:14px;box-shadow:var(--card-shadow);}
+        .bill-top{background:linear-gradient(135deg,var(--navy),var(--navy2));padding:20px;}
+        .bill-top-title{font-size:20px;font-weight:800;color:#fff;margin-bottom:3px;}
+        .bill-top-sub{font-size:13px;color:rgba(255,255,255,0.70);}
+        .bill-body{padding:16px 20px;}
+        .bill-row{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--border);}
+        .bill-row:last-child{border-bottom:none;}
+        .bill-key{font-size:13px;color:var(--text2);font-weight:500;}
+        .bill-val{font-size:14px;color:var(--text);font-weight:600;text-align:right;max-width:60%;}
+        .bill-section-title{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--orange);margin:14px 0 6px;}
+
+        /* PRODUCT CARDS */
+        .prod-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:10px;box-shadow:var(--card-shadow);}
+        .prod-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+        .prod-card-title{font-size:14px;font-weight:700;color:var(--navy);}
+        .prod-num{width:26px;height:26px;border-radius:50%;background:var(--btn-navy);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;}
+        .prod-del{font-size:12px;color:var(--red);background:rgba(224,60,60,0.08);border:1px solid rgba(224,60,60,0.18);border-radius:6px;padding:5px 12px;cursor:pointer;}
+        .prod-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+        .prod-sum-item{background:var(--surface2);border-radius:8px;padding:10px 12px;}
+        .prod-sum-lbl{font-size:11px;color:var(--text3);margin-bottom:3px;text-transform:uppercase;letter-spacing:0.5px;}
+        .prod-sum-val{font-size:14px;font-weight:600;color:var(--text);}
+
+        /* CALC BOX */
+        .calc-box{background:linear-gradient(135deg,rgba(232,99,10,0.05),rgba(255,140,66,0.04));border:1px solid rgba(232,99,10,0.15);border-radius:12px;padding:14px;margin-top:12px;}
+        .calc-row{display:flex;justify-content:space-between;font-size:14px;color:var(--text2);margin-bottom:5px;font-weight:500;}
+        .calc-total{display:flex;justify-content:space-between;font-size:16px;font-weight:700;color:var(--orange);margin-top:8px;padding-top:8px;border-top:1px solid var(--border);}
+
+        /* PRODUCT FORM */
+        .prod-form{background:var(--surface);border:1.5px solid rgba(232,99,10,0.20);border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:var(--card-shadow);}
+
+        /* VERIFY CARD */
+        .verify-card{background:var(--surface);border:2px solid rgba(232,99,10,0.22);border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:var(--card-shadow);}
+        .verify-title{font-size:16px;font-weight:700;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+
+        /* ACTION BUTTONS */
+        .action-row{display:flex;gap:10px;margin-top:16px;}
+        .btn-green{flex:1;background:linear-gradient(135deg,var(--green),#0a8a5e);border:none;border-radius:14px;padding:16px;font-size:14px;font-weight:700;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 6px 20px rgba(14,158,110,0.25);position:relative;overflow:hidden;}
+        .btn-orange{flex:1;background:var(--btn-primary);border:none;border-radius:14px;padding:16px;font-size:14px;font-weight:700;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:var(--btn-primary-shadow);position:relative;overflow:hidden;transition:opacity 0.2s;}
+        .btn-orange:active{opacity:0.82;}
+        .btn-grey{flex:1;background:var(--btn-back-bg);border:1px solid var(--border2);border-radius:14px;padding:16px;font-size:14px;font-weight:600;color:var(--btn-back-color);cursor:pointer;font-family:'DM Sans',sans-serif;}
+        .btn-green:active,.btn-orange:active,.btn-grey:active{transform:scale(0.97);}
+
+        /* GRAND TOTAL */
+        .grand-box{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:16px;padding:20px;display:flex;justify-content:space-between;align-items:center;margin-top:14px;box-shadow:0 8px 30px rgba(26,46,94,0.18);}
+
+        /* BOTTOM BAR */
+        .bottom-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;padding:14px 20px calc(60px + env(safe-area-inset-bottom,16px));background:linear-gradient(to top,var(--bg) 70%,transparent);display:flex;gap:10px;z-index:100;}
+        .btn-back{flex:1;background:var(--btn-back-bg);border:1px solid var(--border2);border-radius:16px;padding:15px;font-size:14px;font-weight:600;color:var(--btn-back-color);cursor:pointer;font-family:'DM Sans',sans-serif;}
+        .btn-next{flex:2.5;background:var(--btn-primary);border:none;border-radius:16px;padding:15px;font-size:15px;font-weight:700;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:var(--btn-primary-shadow);position:relative;overflow:hidden;transition:opacity 0.2s;}
+        .btn-next:active{opacity:0.82;}
+        .btn-next:active,.btn-back:active{transform:scale(0.97);}
+        .btn-full{flex:1;}
+
+        /* REVIEW CARD */
+        .r-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px 20px;margin-bottom:12px;position:relative;overflow:hidden;box-shadow:var(--card-shadow);}
+        .r-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+        .r-card.blue::before{background:linear-gradient(90deg,var(--navy),transparent);}
+        .r-card.orange::before{background:linear-gradient(90deg,var(--orange),transparent);}
+        .r-card.green::before{background:linear-gradient(90deg,var(--green),transparent);}
+        .r-card.gold::before{background:linear-gradient(90deg,var(--gold),transparent);}
+        .r-title{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;}
+        .r-title.blue{color:var(--navy);}
+        .r-title.orange{color:var(--orange);}
+        .r-title.green{color:var(--green);}
+        .r-title.gold{color:var(--gold);}
+        .r-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;gap:8px;}
+        .r-key{font-size:13px;color:var(--text2);font-weight:500;flex-shrink:0;}
+        .r-val{font-size:13px;color:var(--text);font-weight:600;text-align:right;}
+        .r-div{height:1px;background:var(--border);margin:8px 0;}
+
+        /* SUCCESS */
+        .success{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;text-align:center;}
+        .success-ring{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,rgba(14,158,110,0.12),rgba(26,46,94,0.08));border:2px solid rgba(14,158,110,0.4);display:flex;align-items:center;justify-content:center;font-size:36px;margin-bottom:20px;animation:popIn 0.5s cubic-bezier(0.34,1.56,0.64,1);}
+        @keyframes popIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+        .new-btn{width:100%;background:var(--btn-primary);border:none;border-radius:14px;padding:16px;font-size:15px;font-weight:700;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:10px;box-shadow:var(--btn-primary-shadow);}
+
+        /* RIPPLE */
+        .ripple{position:absolute;border-radius:50%;width:140px;height:140px;background:rgba(255,255,255,0.25);animation:rip 0.6s ease-out forwards;pointer-events:none;transform:scale(0);}
+        @keyframes rip{to{transform:scale(2.5);opacity:0;}}
+        .fade-in{animation:fadeUp 0.3s ease forwards;}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+        /* SPLASH SCREEN */
+        #splash{
+          position:fixed;inset:0;z-index:9999;
+          background:#ffffff;
+          display:flex;flex-direction:column;align-items:center;justify-content:center;
+          transition:opacity 0.8s ease;
+        }
+        #splash.hide{opacity:0;pointer-events:none;}
+        #splash-logo{
+          width:72%;max-width:300px;
+          animation:logoFadeIn 0.8s ease forwards;
+          margin-bottom:32px;
+        }
+        @keyframes logoFadeIn{
+          from{opacity:0;transform:scale(0.88);}
+          to{opacity:1;transform:scale(1);}
+        }
+        .splash-tagline{
+          font-family:'DM Sans',sans-serif;
+          font-size:13px;color:#6b7a99;font-weight:500;
+          letter-spacing:0.5px;
+          animation:splashFade 0.6s 0.4s ease both;
+          margin-bottom:40px;
+        }
+        .splash-dots{
+          display:flex;gap:8px;
+          animation:splashFade 0.5s 0.6s ease both;
+        }
+        .splash-dot{
+          width:7px;height:7px;border-radius:50%;
+          background:#dde0ea;
+          animation:dotPulse 1.2s ease infinite;
+        }
+        .splash-dot:nth-child(2){animation-delay:0.2s;}
+        .splash-dot:nth-child(3){animation-delay:0.4s;}
+        @keyframes splashFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes dotPulse{0%,100%{background:#dde0ea;transform:scale(1)}50%{background:var(--blue2);transform:scale(1.3)}}
+
+        /* N8N SYNC STATUS */
+        .sync-bar{
+          position:fixed;bottom:90px;left:50%;transform:translateX(-50%);
+          width:90%;max-width:390px;
+          padding:13px 18px;border-radius:14px;
+          font-size:13px;font-weight:600;
+          font-family:'DM Sans',sans-serif;
+          z-index:500;text-align:center;
+          display:none;
+          animation:fadeUp 0.3s ease;
+        }
+        .sync-bar.syncing{display:block;background:#1a2e5e;color:#fff;border:1px solid rgba(255,255,255,0.15);}
+        .sync-bar.success{display:block;background:#0e9e6e;color:#fff;}
+        .sync-bar.error{display:block;background:#e03c3c;color:#fff;}
+
+        /* TOAST NOTIFICATION */
+        #toast{
+          position:fixed;bottom:40px;left:50%;transform:translateX(-50%) translateY(20px);
+          background:linear-gradient(135deg,#1a2e5e,#2d4a8a);
+          color:#fff;font-family:'DM Sans',sans-serif;
+          font-size:14px;font-weight:600;
+          padding:14px 22px;border-radius:50px;
+          box-shadow:0 8px 28px rgba(26,46,94,0.35);
+          z-index:99999;opacity:0;pointer-events:none;
+          transition:opacity 0.3s,transform 0.3s;
+          white-space:nowrap;max-width:90vw;text-align:center;
+        }
+        #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+        /* LOGIN TITLE */
+        .login-title{line-height:1.2;}
+        #login-screen{
+          position:fixed;inset:0;z-index:9998;
+          background:var(--bg);
+          display:none;flex-direction:column;align-items:center;justify-content:center;
+          padding:32px 24px;
+          max-width:430px;margin:0 auto;
+        }
+        #login-screen.open{display:flex;}
+        .login-logo-wrap{
+          width:80px;height:80px;border-radius:24px;
+          background:linear-gradient(135deg,#0f1e3d,#2d4a8a);
+          display:flex;align-items:center;justify-content:center;
+          font-size:36px;margin-bottom:20px;
+          box-shadow:0 8px 32px rgba(26,46,94,0.30);
+        }
+        .login-title{font-size:26px;font-weight:800;color:var(--text);margin-bottom:6px;text-align:center;}
+        .login-sub{font-size:14px;color:var(--text2);margin-bottom:32px;text-align:center;line-height:1.6;}
+        .login-card{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:22px;padding:24px;box-shadow:var(--card-shadow);}
+        .login-label{font-size:12px;font-weight:700;color:var(--text2);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;display:block;}
+        .login-key-wrap{position:relative;margin-bottom:8px;}
+        .login-key-input{
+          width:100%;padding:16px 50px 16px 18px;
+          border:2px solid var(--border2);border-radius:14px;
+          font-size:14px;font-family:'DM Sans',sans-serif;
+          color:var(--text);background:var(--surface2);
+          outline:none;letter-spacing:1px;
+          transition:border-color 0.25s,box-shadow 0.25s;
+        }
+        .login-key-input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,99,10,0.10);}
+        .login-key-input.err{border-color:var(--red) !important;box-shadow:0 0 0 3px rgba(224,60,60,0.10) !important;}
+        .login-eye{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:18px;color:var(--text3);padding:4px;}
+        .login-err{font-size:12px;color:var(--red);font-weight:600;margin-bottom:14px;min-height:18px;text-align:center;}
+        .login-btn{
+          width:100%;padding:17px;border:none;border-radius:14px;
+          background:var(--btn-primary);
+          color:#fff;font-size:16px;font-weight:700;
+          font-family:'DM Sans',sans-serif;cursor:pointer;
+          box-shadow:var(--btn-primary-shadow);
+          transition:opacity 0.2s,transform 0.15s;
+          position:relative;overflow:hidden;
+        }
+        .login-btn:active{opacity:0.85;transform:scale(0.97);}
+        .login-btn.loading{opacity:0.7;pointer-events:none;}
+        .login-hint{font-size:12px;color:var(--text3);text-align:center;margin-top:18px;line-height:1.6;}
+
+        /* HOME SCREEN */
+        #home-screen{
+          position:fixed;inset:0;z-index:9997;
+          background:var(--bg);
+          display:none;flex-direction:column;
+          max-width:430px;margin:0 auto;
+          overflow-y:auto;
+        }
+        #home-screen.open{display:flex;}
+        .home-topbar{
+          background:var(--topbar-bg);
+          padding:52px 20px 24px;
+          border-radius:0 0 28px 28px;
+          box-shadow:0 4px 24px rgba(15,30,61,0.35);
+        }
+        .home-logo-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+        .home-logo-badge{display:flex;align-items:center;gap:10px;}
+        .home-app-name{font-size:18px;font-weight:800;color:#fff;line-height:1.1;}
+        .home-app-sub{font-size:11px;color:rgba(255,255,255,0.55);}
+        .home-welcome{font-size:23px;font-weight:800;color:#fff;margin-bottom:6px;}
+        .home-welcome-sub{font-size:14px;color:rgba(255,255,255,0.65);line-height:1.5;}
+        .home-body{padding:24px 20px 40px;}
+        .home-section-label{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--text2);text-transform:uppercase;margin-bottom:14px;}
+        .home-btn{
+          width:100%;display:flex;align-items:center;gap:16px;
+          padding:20px 20px;border:none;border-radius:20px;
+          cursor:pointer;font-family:'DM Sans',sans-serif;
+          margin-bottom:12px;position:relative;overflow:hidden;
+          transition:transform 0.15s,opacity 0.15s;
+          text-align:left;
+        }
+        .home-btn:active{transform:scale(0.97);opacity:0.9;}
+        .home-btn-icon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;background:rgba(255,255,255,0.18);}
+        .home-btn-text{}
+        .home-btn-title{font-size:17px;font-weight:800;color:#fff;margin-bottom:3px;}
+        .home-btn-sub{font-size:12px;color:rgba(255,255,255,0.75);}
+        .home-btn-arrow{margin-left:auto;font-size:20px;color:rgba(255,255,255,0.60);flex-shrink:0;}
+        .home-create-btn{background:var(--btn-primary);box-shadow:var(--btn-primary-shadow);}
+        .home-view-btn{background:var(--btn-navy);box-shadow:var(--btn-navy-shadow);}
+        .home-logout{
+          width:100%;padding:13px;border:1.5px solid var(--border2);
+          border-radius:14px;background:transparent;
+          color:var(--text3);font-size:13px;font-weight:600;
+          font-family:'DM Sans',sans-serif;cursor:pointer;
+          margin-top:8px;transition:color 0.2s,border-color 0.2s;
+        }
+        .home-logout:hover{color:var(--red);border-color:rgba(224,60,60,0.35);}
+        #print-modal,#share-modal{display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,0.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);align-items:flex-end;justify-content:center;}
+        #print-modal.open,#share-modal.open{display:flex;}
+        .print-sheet{width:100%;max-width:430px;background:var(--surface);border-radius:26px 26px 0 0;padding:22px 20px calc(34px + env(safe-area-inset-bottom,16px));animation:slideUp 0.32s cubic-bezier(0.34,1.1,0.64,1);}
+        @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+        .print-sheet-title{font-size:16px;font-weight:800;color:var(--text);}
+        .print-sheet-sub{font-size:13px;color:var(--text2);margin-top:2px;margin-bottom:14px;}
+        .print-img-preview{text-align:center;margin-bottom:14px;background:var(--surface2);border-radius:14px;padding:12px;}
+        .print-img-preview img{max-width:100%;max-height:200px;object-fit:contain;border-radius:8px;}
+        .print-actions{display:flex;flex-direction:column;gap:10px;}
+        /* pmbtn: wide action button with icon+label inside modal */
+        .pmbtn{width:100%;display:flex;align-items:center;gap:14px;padding:14px 18px;border:none;border-radius:16px;cursor:pointer;color:#fff;font-family:'DM Sans',sans-serif;text-align:left;transition:transform 0.15s,opacity 0.15s;}
+        .pmbtn:active{transform:scale(0.97);opacity:0.88;}
+        .pmicon{font-size:22px;flex-shrink:0;line-height:1;}
+        .pmtitle{font-size:14px;font-weight:700;color:#fff;line-height:1.3;}
+        .pmsub{font-size:11px;color:rgba(255,255,255,0.78);margin-top:2px;}
+        /* CONFIRM MODAL */
+        #confirm-modal{display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,0.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:24px;}
+        #confirm-modal.open{display:flex;}
+        .confirm-box{width:100%;max-width:360px;background:var(--surface);border-radius:20px;padding:28px 22px 22px;animation:popIn 0.3s cubic-bezier(0.34,1.4,0.64,1);box-shadow:0 20px 60px rgba(0,0,0,0.3);}
+        .confirm-icon{font-size:38px;text-align:center;margin-bottom:12px;}
+        .confirm-title{font-size:17px;font-weight:800;color:var(--text);text-align:center;margin-bottom:8px;}
+        .confirm-body{font-size:14px;color:var(--text2);text-align:center;line-height:1.65;margin-bottom:22px;}
+        .confirm-btns{display:flex;gap:10px;margin-top:4px;}
+        .confirm-btns .btn-grey,.confirm-btns .btn-blue{flex:1;padding:15px 10px;border-radius:14px;font-size:14px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:700;transition:transform 0.15s,opacity 0.15s;}
+        .confirm-btns .btn-grey:active,.confirm-btns .btn-blue:active{transform:scale(0.96);opacity:0.88;}
+        .confirm-btns .btn-grey{background:var(--btn-navy);color:#fff;box-shadow:var(--btn-navy-shadow);border:none;}
+        .confirm-btns .btn-blue{background:var(--btn-blue);color:#fff;box-shadow:var(--btn-blue-shadow);}
+    </style>
+</head>
+<body>
+<!-- SPLASH SCREEN -->
+<div id="splash">
+    <img id="splash-logo" src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAQABAADASIAAhEBAxEB/8QAHQABAAICAwEBAAAAAAAAAAAAAAcIBQYBBAkDAv/EAFkQAQABAwMABQYGCQ8KBQUBAAABAgMEBQYRBwgSITETQVFhcYEUIjKRobEVNjdSdZKUsrMWGCNCQ1NVYnJ0gqLB0dIJFyQzNDVWc8PTJVRjk5UmRIXC4fD/xAAbAQEAAgMBAQAAAAAAAAAAAAAABAUDBgcCAf/EADgRAQACAQIDBAULBQEBAQAAAAABAgMEEQUhMQYSQVFhcaHR4RMVIjIzUoGRscHwFCM0QmIW8ST/2gAMAwEAAhEDEQA/ALlgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//Z" alt="goretailgo"/>
+    <div class="splash-tagline">Purchase Order Management</div>
+    <div class="splash-dots">
+        <div class="splash-dot"></div>
+        <div class="splash-dot"></div>
+        <div class="splash-dot"></div>
+    </div>
+</div>
+
+<!-- N8N SYNC STATUS BAR -->
+<div class="sync-bar" id="sync-bar"></div>
+
+<!-- PRINT MODAL -->
+<div id="print-modal">
+    <div class="print-sheet">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px;">
+            <div class="print-sheet-title">🖨️ Print / Save Label</div>
+            <button id="pm-close-btn" style="background:var(--surface2);border:1px solid var(--border2);border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer;color:var(--text2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">✕</button>
+        </div>
+        <div class="print-sheet-sub" id="print-sheet-prod-name"></div>
+        <div class="print-img-preview"><img id="print-preview-img" src="" alt="Label"/></div>
+        <div class="print-actions">
+            <button id="pm-print-btn" class="pmbtn" style="background:var(--btn-blue);box-shadow:var(--btn-blue-shadow);">
+                <span class="pmicon">🖨️</span>
+                <div><div class="pmtitle">Print</div><div class="pmsub">Open system print dialog</div></div>
+            </button>
+            <button id="pm-pdf-btn" class="pmbtn" style="background:linear-gradient(135deg,#7c3aed,#a855f7);box-shadow:0 6px 20px rgba(124,58,237,0.30);">
+                <span class="pmicon">📄</span>
+                <div><div class="pmtitle">Save as PDF</div><div class="pmsub">Print → choose "Save as PDF"</div></div>
+            </button>
+            <button id="pm-img-btn" class="pmbtn" style="background:linear-gradient(135deg,#0e9e6e,#0a7a55);box-shadow:0 6px 20px rgba(14,158,110,0.30);">
+                <span class="pmicon">🖼️</span>
+                <div><div class="pmtitle">Save Image</div><div class="pmsub">Download label as PNG/JPG</div></div>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- SHARE MODAL -->
+<div id="share-modal">
+    <div class="print-sheet">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px;">
+            <div class="print-sheet-title">📤 Share Label</div>
+            <button id="sm-close-btn" style="background:var(--surface2);border:1px solid var(--border2);border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer;color:var(--text2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">✕</button>
+        </div>
+        <div class="print-sheet-sub" id="share-prod-name"></div>
+        <div class="print-img-preview" style="margin-bottom:12px;"><img id="share-preview-img" src="" alt="Label" style="max-height:140px;"/></div>
+        <div style="background:var(--surface2);border-radius:12px;padding:11px 14px;margin-bottom:14px;">
+            <div style="font-size:10px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Caption</div>
+            <div id="share-caption-txt" style="font-size:13px;color:var(--text);line-height:1.65;white-space:pre-wrap;"></div>
+        </div>
+        <div class="print-actions">
+            <button id="sm-share-btn" class="pmbtn" style="background:var(--btn-blue);box-shadow:var(--btn-blue-shadow);">
+                <span class="pmicon">📤</span>
+                <div><div class="pmtitle">Share via Any App</div><div class="pmsub">WhatsApp · Telegram · Gmail · more</div></div>
+            </button>
+            <button id="sm-copy-btn" class="pmbtn" style="background:linear-gradient(135deg,#475569,#64748b);box-shadow:0 6px 16px rgba(71,85,105,0.25);">
+                <span class="pmicon">📋</span>
+                <div><div class="pmtitle">Copy Caption</div><div class="pmsub">Copy text to clipboard</div></div>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- CONFIRM EXIT MODAL -->
+<div id="confirm-modal">
+    <div class="confirm-box">
+        <div class="confirm-icon">⚠️</div>
+        <div class="confirm-title">Are you sure?</div>
+        <div class="confirm-body">You want to exit without adding any product to this PO?</div>
+        <div class="confirm-btns">
+            <button class="btn-grey" id="confirm-no-btn">No, Add Product</button>
+            <button class="btn-blue" id="confirm-yes-btn">Yes, Exit</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- LOGIN SCREEN -->
+<div id="login-screen">
+    <div class="login-logo-wrap">📋</div>
+    <div class="login-title">Purchase Order<br/>Management</div>
+    <div class="login-sub">Enter your API key to access<br/>your purchase order system</div>
+    <div class="login-card">
+        <label class="login-label">🔑 API Key</label>
+        <div class="login-key-wrap">
+            <input id="login-key-input" class="login-key-input" type="password"
+                   placeholder="Paste your JWT token here"
+                   autocomplete="off" autocorrect="off" spellcheck="false"/>
+            <button class="login-eye" id="login-eye-btn" title="Show/Hide">👁️</button>
+        </div>
+        <div class="login-err" id="login-err"></div>
+        <button class="login-btn" id="login-btn">
+            Sign In →
+        </button>
+    </div>
+    <div class="login-hint">Contact your administrator to get your API key.<br/>Key is stored securely on this device.</div>
+</div>
+
+<!-- HOME SCREEN -->
+<div id="home-screen">
+    <div class="home-topbar">
+        <div class="home-logo-row">
+            <div class="home-logo-badge">
+                <div style="width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:20px;">📋</div>
+                <div>
+                    <div class="home-app-name">PO Management</div>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button id="home-theme-btn" style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.20);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;"></button>
+                <button id="home-logout-btn" title="Sign Out" style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.20);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="home-welcome" id="home-welcome-text">Welcome! 👋</div>
+        <div class="home-welcome-sub">What would you like to do today?</div>
+    </div>
+    <div class="home-body">
+        <div class="home-section-label">Quick Actions</div>
+        <button class="home-btn home-create-btn" id="home-create-po">
+            <div class="home-btn-icon">🧾</div>
+            <div class="home-btn-text">
+                <div class="home-btn-title">Create PO</div>
+                <div class="home-btn-sub">Add a new purchase order</div>
+            </div>
+            <div class="home-btn-arrow">›</div>
+        </button>
+        <button class="home-btn home-view-btn" id="home-view-po">
+            <div class="home-btn-icon">📂</div>
+            <div class="home-btn-text">
+                <div class="home-btn-title">View POs</div>
+                <div class="home-btn-sub">Browse existing orders</div>
+            </div>
+            <div class="home-btn-arrow">›</div>
+        </button>
+    </div>
+</div>
+</div>
+
+<!-- SIGN OUT CONFIRM MODAL -->
+<div id="signout-modal" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,0.50);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:28px;">
+    <div style="width:100%;max-width:320px;background:var(--surface);border-radius:22px;padding:28px 22px 20px;box-shadow:0 20px 60px rgba(0,0,0,0.3);animation:popIn 0.25s cubic-bezier(0.34,1.4,0.64,1);">
+        <div style="font-size:36px;text-align:center;margin-bottom:12px;">👋</div>
+        <div style="font-size:17px;font-weight:800;color:var(--text);text-align:center;margin-bottom:8px;">Sign Out?</div>
+        <div style="font-size:14px;color:var(--text2);text-align:center;line-height:1.6;margin-bottom:22px;">Your saved session will be cleared.<br/>You'll need to enter your API key again.</div>
+        <div style="display:flex;gap:10px;">
+            <button id="signout-cancel" style="flex:1;padding:14px;border-radius:12px;border:1.5px solid var(--border2);background:var(--btn-back-bg);color:var(--btn-back-color);font-size:14px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;">Cancel</button>
+            <button id="signout-confirm" style="flex:1;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,#e03c3c,#ff5555);color:#fff;font-size:14px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(224,60,60,0.28);">Sign Out</button>
+        </div>
+    </div>
+</div>
+
+<!-- PRINT SUB-SCREEN -->
+<div id="print-screen" style="display:none;position:fixed;inset:0;z-index:999;background:var(--bg);flex-direction:column;max-width:430px;margin:0 auto;overflow-y:auto;">
+    <div style="background:linear-gradient(135deg,#0f1e3d,#1a2e5e,#2d4a8a);padding:52px 20px 20px;border-radius:0 0 24px 24px;box-shadow:0 4px 24px rgba(15,30,61,0.35);">
+        <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.60);text-transform:uppercase;margin-bottom:6px;">Print / Save Label</div>
+        <div style="font-size:20px;font-weight:700;color:#fff;" id="ps-prod-name">Product Label</div>
+    </div>
+    <div style="padding:20px;">
+        <!-- Label preview -->
+        <div id="ps-preview" style="background:#fff;border-radius:14px;padding:12px;margin-bottom:20px;box-shadow:0 2px 12px rgba(26,46,94,0.10);text-align:center;">
+            <img id="ps-preview-img" src="" alt="Label" style="max-width:100%;border-radius:8px;"/>
+        </div>
+        <!-- 3 options -->
+        <div style="display:flex;flex-direction:column;gap:12px;">
+            <!-- ZPL FEATURE: Commented out — unlock after client payment
+            <button id="ps-btn-zpl" style="...">🦓 Print via Zebra (ZPL)</button>
+            -->
+            <button id="ps-btn-print" style="width:100%;padding:18px;border:none;border-radius:16px;background:linear-gradient(135deg,#1a2e5e,#2d4a8a);color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 6px 20px rgba(26,46,94,0.30);display:flex;align-items:center;justify-content:center;gap:10px;">
+                🖨️ <span>Print</span>
+            </button>
+            <button id="ps-btn-pdf" style="width:100%;padding:18px;border:none;border-radius:16px;background:linear-gradient(135deg,#e8630a,#ff8c42);color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 6px 20px rgba(232,99,10,0.30);display:flex;align-items:center;justify-content:center;gap:10px;">
+                📄 <span>Save as PDF</span>
+            </button>
+            <button id="ps-btn-img" style="width:100%;padding:18px;border:none;border-radius:16px;background:linear-gradient(135deg,#0e9e6e,#0a7a55);color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 6px 20px rgba(14,158,110,0.30);display:flex;align-items:center;justify-content:center;gap:10px;">
+                🖼️ <span>Save as Image (PNG/JPG)</span>
+            </button>
+        </div>
+        <!-- Back button -->
+        <button id="ps-btn-back" style="width:100%;padding:15px;border:1.5px solid rgba(26,46,94,0.18);border-radius:16px;background:transparent;color:var(--text2);font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:14px;">
+            ← Back
+        </button>
+        <div style="font-size:12px;color:var(--text3);text-align:center;margin-top:10px;line-height:1.6;">
+            After Print / Save as PDF dialog closes,<br/>press <b>← Back</b> above to return here.
+        </div>
+    </div>
+</div>
+
+<!-- SHARE SUB-SCREEN -->
+<div id="share-screen" style="display:none;position:fixed;inset:0;z-index:999;background:var(--bg);flex-direction:column;max-width:430px;margin:0 auto;overflow-y:auto;">
+    <div style="background:linear-gradient(135deg,#0f1e3d,#1a2e5e,#2d4a8a);padding:52px 20px 20px;border-radius:0 0 24px 24px;box-shadow:0 4px 24px rgba(15,30,61,0.35);">
+        <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.60);text-transform:uppercase;margin-bottom:6px;">Share Label</div>
+        <div style="font-size:20px;font-weight:700;color:#fff;" id="ss-prod-name">Product Label</div>
+    </div>
+    <div style="padding:20px;">
+        <!-- Label preview -->
+        <div style="background:#fff;border-radius:14px;padding:12px;margin-bottom:16px;box-shadow:0 2px 12px rgba(26,46,94,0.10);text-align:center;">
+            <img id="ss-preview-img" src="" alt="Label" style="max-width:100%;border-radius:8px;"/>
+        </div>
+        <!-- Caption -->
+        <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px;margin-bottom:20px;">
+            <div style="font-size:11px;font-weight:700;color:var(--text2);margin-bottom:8px;letter-spacing:1px;text-transform:uppercase;">Caption</div>
+            <div id="ss-caption" style="font-size:13px;color:var(--text);line-height:1.7;white-space:pre-line;"></div>
+        </div>
+        <!-- Share buttons — Image and PDF only -->
+        <div style="display:flex;flex-direction:column;gap:12px;">
+            <button id="ss-btn-share-img" style="width:100%;padding:18px;border:none;border-radius:16px;background:linear-gradient(135deg,#1a2e5e,#2d4a8a);color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 6px 20px rgba(26,46,94,0.30);display:flex;align-items:center;justify-content:center;gap:10px;">
+                🖼️ <span>Share via Apps (Image)</span>
+            </button>
+            <button id="ss-btn-share-pdf" style="width:100%;padding:18px;border:none;border-radius:16px;background:linear-gradient(135deg,#e8630a,#ff8c42);color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 6px 20px rgba(232,99,10,0.30);display:flex;align-items:center;justify-content:center;gap:10px;">
+                📄 <span>Share via Apps (PDF)</span>
+            </button>
+        </div>
+        <!-- Back button -->
+        <button id="ss-btn-back" style="width:100%;padding:15px;border:1.5px solid rgba(26,46,94,0.18);border-radius:16px;background:transparent;color:var(--text2);font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;">
+            ← Back
+        </button>
+    </div>
+</div>
+
+<!-- ZEBRA IP SETUP DIALOG -->
+<div id="zebra-dialog" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.65);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:24px;">
+    <div style="background:var(--surface);border-radius:24px;padding:28px 24px;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+        <div style="font-size:28px;text-align:center;margin-bottom:12px;">🦓</div>
+        <div style="font-size:18px;font-weight:800;color:var(--text);text-align:center;margin-bottom:6px;">Connect Zebra Printer</div>
+        <div style="font-size:13px;color:var(--text2);text-align:center;margin-bottom:20px;line-height:1.6;">
+            Enter your Zebra printer's IP address.<br/>Make sure printer is on the same WiFi.
+        </div>
+        <label style="font-size:12px;font-weight:700;color:var(--text2);letter-spacing:0.5px;display:block;margin-bottom:8px;">PRINTER IP ADDRESS</label>
+        <input id="zebra-ip-input" type="text" inputmode="decimal"
+               placeholder="e.g. 192.168.1.100"
+               style="width:100%;padding:16px;border:2px solid var(--border2);border-radius:14px;font-size:17px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--surface2);outline:none;letter-spacing:1px;margin-bottom:6px;"
+        />
+        <div id="zebra-ip-err" style="font-size:12px;color:var(--red);margin-bottom:16px;min-height:16px;"></div>
+        <button id="zebra-connect-btn"
+                style="width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(135deg,#0f172a,#1e3a5f);color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 6px 20px rgba(15,23,42,0.35);margin-bottom:10px;">
+            🦓 Connect &amp; Print
+        </button>
+        <button id="zebra-cancel-btn"
+                style="width:100%;padding:14px;border:1.5px solid var(--border2);border-radius:14px;background:transparent;color:var(--text2);font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;">
+            Cancel
+        </button>
+    </div>
+</div>
+
+<!-- SETTINGS SCREEN -->
+<div id="settings-screen" style="display:none;position:fixed;inset:0;z-index:998;background:var(--bg);flex-direction:column;max-width:430px;margin:0 auto;overflow-y:auto;">
+    <div style="background:linear-gradient(135deg,#0f1e3d,#1a2e5e,#2d4a8a);padding:52px 20px 20px;border-radius:0 0 24px 24px;box-shadow:0 4px 24px rgba(15,30,61,0.35);">
+        <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.60);text-transform:uppercase;margin-bottom:6px;">Settings</div>
+        <div style="font-size:20px;font-weight:700;color:#fff;">App Settings</div>
+    </div>
+    <div style="padding:20px;">
+
+        <!-- Zebra Printer section -->
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:var(--card-shadow);">
+            <div style="font-size:12px;font-weight:700;color:var(--text2);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;">🦓 Zebra Printer</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <div>
+                    <div style="font-size:14px;font-weight:600;color:var(--text);">Printer IP Address</div>
+                    <div id="settings-ip-display" style="font-size:13px;color:var(--text2);margin-top:3px;font-family:monospace;">Not configured</div>
+                </div>
+                <div id="settings-ip-status" style="font-size:20px;">⚪</div>
+            </div>
+            <label style="font-size:12px;font-weight:700;color:var(--text2);letter-spacing:0.5px;display:block;margin-bottom:8px;">CHANGE PRINTER IP</label>
+            <input id="settings-ip-input" type="text" inputmode="decimal"
+                   placeholder="e.g. 192.168.1.100"
+                   style="width:100%;padding:14px;border:1.5px solid var(--border2);border-radius:12px;font-size:15px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--surface2);outline:none;margin-bottom:10px;"
+            />
+            <button id="settings-save-ip"
+                    style="width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,#0f172a,#1e3a5f);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;">
+                💾 Save Printer IP
+            </button>
+        </div>
+
+        <!-- Back button -->
+        <button id="settings-back-btn"
+                style="width:100%;padding:15px;border:1.5px solid rgba(26,46,94,0.18);border-radius:16px;background:transparent;color:var(--text2);font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;">
+            ← Back
+        </button>
+    </div>
+</div>
+
+<div id="toast"></div>
+<div id="app"></div>
+<script>
+    const CATS_API = "https://nen-dev.goretailgo.shop/webhook/pos-categories";
+    let CATS = [];
+    let catsLoaded = false;
+    let catsLoading = false;
+
+    /* ══════════════════════════════════════════════════════════════
+       AUTH STATE — must be declared before any fetch calls
+       ══════════════════════════════════════════════════════════════ */
+    const TEST_API_KEY = "d989cc1160889da518efd960d0b6ad27bc747505";
+    const AUTH_STORAGE_KEY = "po_api_key";
+
+    let AUTH = {
+      loggedIn: false,
+      key: ""
+    };
+
+    function saveAuthKey(key) {
+      try { localStorage.setItem(AUTH_STORAGE_KEY, key); } catch(e) {}
+      AUTH.key = key;
+      AUTH.loggedIn = true;
+    }
+    function loadAuthKey() {
+      try {
+        const k = localStorage.getItem(AUTH_STORAGE_KEY);
+        if (k && k.length > 0) {
+          AUTH.key = k;
+          AUTH.loggedIn = true;
+        }
+      } catch(e) {}
+    }
+    function clearAuth() {
+      try { localStorage.removeItem(AUTH_STORAGE_KEY); } catch(e) {}
+      AUTH.key = "";
+      AUTH.loggedIn = false;
+    }
+
+
+    /* ── AUTH HEADERS HELPER ──
+       AUTH.key = full JWT token entered by user at login
+       Just pass it directly as Bearer token — no building needed
+       ─────────────────────────────────────────────────────────── */
+    function getAuthHeaders(includeContentType = true) {
+      const headers = { "Authorization": "Bearer " + (AUTH.key || "") };
+      if (includeContentType) headers["Content-Type"] = "application/json";
+      return headers;
+    }
+
+    /* ── APP STATE — declared early so all functions can access ── */
+    let uid = 1;
+    function nP(){return{id:uid++,name:"",size:"",cat:"",qty:"",cost:"",gst:"5"};}
+    let S={
+      step:0,
+      bill:{num:"",date:"",party:"",mobile:""},
+      tr:{name:"",builty:"",fare:"",parcel:""},
+      products:[],
+      poConfirmed:false,
+      poId:null,
+      apiState:"idle",
+      apiError:"",
+      prodState:"form",
+      currentProd:nP(),
+      prodApiState:"idle",
+      prodApiError:"",
+      lastProductResponse: null,
+      done:false,
+      dark:false
+    };
+
+    async function fetchCategories() {
+      if (catsLoaded || catsLoading) return;
+      catsLoading = true;
+      try {
+        const res = await fetch(CATS_API, {
+          headers: getAuthHeaders(false)
+        });
+        console.log("[Categories] HTTP status:", res.status);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const raw = await res.text();
+        let data;
+        try { data = JSON.parse(raw); } catch(e) { throw new Error("Invalid JSON: " + e.message); }
+
+        if (Array.isArray(data)) {
+          CATS = data.map(item => {
+            if (typeof item === "string") return item;
+            return item.name || item.label || item.category_name || item.cat_name || item.title || JSON.stringify(item);
+          }).filter(Boolean);
+        } else if (data && typeof data === "object") {
+          const keys = Object.keys(data);
+          const arrKey = keys.find(k => Array.isArray(data[k]));
+          if (arrKey) {
+            CATS = data[arrKey].map(item => typeof item === "string" ? item : (item.name || item.label || String(item))).filter(Boolean);
+          }
+        }
+
+        if (CATS.length === 0) throw new Error("Empty categories from API");
+        catsLoaded = true;
+      } catch (err) {
+        console.warn("[Categories] Fetch failed:", err.message, "— using fallback list");
+        CATS = ["Misc","Desks","Chairs","Upper body","Lower body","Others","Furniture","Clothing","Electronics"];
+        catsLoaded = true;
+      }
+      catsLoading = false;
+      if (typeof S !== 'undefined' && S.step === 3 && S.prodState === "form") render();
+    }
+
+    /* ── TOAST HELPER ── */
+    let _toastTimer = null;
+    function showToast(msg, durationMs = 2800) {
+      const t = document.getElementById("toast");
+      if (!t) return;
+      if (_toastTimer) clearTimeout(_toastTimer);
+      t.textContent = msg;
+      t.classList.add("show");
+      _toastTimer = setTimeout(() => t.classList.remove("show"), durationMs);
+    }
+
+
+    function showLoginScreen() {
+      document.getElementById("login-screen").classList.add("open");
+      document.getElementById("home-screen").classList.remove("open");
+      document.getElementById("app").style.display = "none";
+      // Focus input
+      setTimeout(() => {
+        const inp = document.getElementById("login-key-input");
+        if (inp) inp.focus();
+      }, 100);
+    }
+
+    function showHomeScreen() {
+      document.getElementById("login-screen").classList.remove("open");
+      document.getElementById("home-screen").classList.add("open");
+      document.getElementById("app").style.display = "none";
+      // Update theme button icon
+      const hTheme = document.getElementById("home-theme-btn");
+      if (hTheme) hTheme.textContent = (typeof S !== 'undefined' && S.dark) ? "☀️" : "🌙";
+      // Always re-bind home screen buttons when showing
+      bindHomeScreen();
+    }
+
+    function showAppScreen() {
+      document.getElementById("login-screen").classList.remove("open");
+      document.getElementById("home-screen").classList.remove("open");
+      document.getElementById("app").style.display = "";
+    }
+
+    /* ── LOGIN HANDLER ── */
+    function bindLoginScreen() {
+      const input   = document.getElementById("login-key-input");
+      const btn     = document.getElementById("login-btn");
+      const errEl   = document.getElementById("login-err");
+      const eyeBtn  = document.getElementById("login-eye-btn");
+
+      if (!input || !btn) return;
+
+      // Toggle show/hide key
+      if (eyeBtn) eyeBtn.onclick = function() {
+        input.type = input.type === "password" ? "text" : "password";
+        eyeBtn.textContent = input.type === "password" ? "👁️" : "🙈";
+      };
+
+      // Login on Enter key
+      input.onkeydown = function(e) {
+        if (e.key === "Enter") btn.click();
+      };
+
+      // Login button
+      btn.onclick = async function() {
+        const key = input.value.trim();
+        errEl.textContent = "";
+        input.classList.remove("err");
+
+        if (!key) {
+          input.classList.add("err");
+          errEl.textContent = "Please enter your API key";
+          return;
+        }
+
+        // Loading state
+        btn.textContent = "⏳ Verifying...";
+        btn.classList.add("loading");
+
+        // ── AUTH: accept any non-empty key as account_id ──
+        // JWT is built client-side from account_id
+        // Backend validates JWT on each API call — no separate auth endpoint needed
+        // TODO: add dedicated /auth/login webhook when backend provides one
+        setTimeout(function() {
+          saveAuthKey(key);
+          btn.textContent = "✓ Authenticated!";
+          catsLoaded = false;
+          catsLoading = false;
+          fetchCategories(); // pre-fetch with new token
+          setTimeout(function() {
+            btn.textContent = "Sign In →";
+            btn.classList.remove("loading");
+            input.value = "";
+            showHomeScreen();
+          }, 600);
+        }, 700);
+      };
+    }
+
+    /* ── HOME SCREEN HANDLER ── */
+    function bindHomeScreen() {
+      const createBtn  = document.getElementById("home-create-po");
+      const viewBtn    = document.getElementById("home-view-po");
+      const logoutBtn  = document.getElementById("home-logout-btn");
+      const themeBtn   = document.getElementById("home-theme-btn");
+
+      if (themeBtn) themeBtn.onclick = function() {
+        S.dark = !S.dark;
+        applyTheme();
+        themeBtn.textContent = S.dark ? "☀️" : "🌙";
+      };
+
+      if (createBtn) createBtn.onclick = function() {
+        // Reset PO state and go to app
+        S = {
+          step:0,
+          bill:{num:"",date:"",party:"",mobile:""},
+          tr:{name:"",builty:"",fare:"",parcel:""},
+          products:[],
+          poConfirmed:false,poId:null,
+          apiState:"idle",apiError:"",
+          prodState:"form",currentProd:nP(),
+          prodApiState:"idle",prodApiError:"",
+          lastProductResponse:null,
+          done:false,
+          dark:S.dark
+        };
+        showAppScreen();
+        render();
+      };
+
+      if (viewBtn) viewBtn.onclick = function() {
+        showToast("🚀 View POs feature coming soon!");
+      };
+
+      if (logoutBtn) logoutBtn.onclick = function() {
+        // Show custom sign-out modal instead of native confirm() dialog
+        const modal = document.getElementById("signout-modal");
+        if (modal) {
+          modal.style.display = "flex";
+          document.getElementById("signout-cancel").onclick = function() {
+            modal.style.display = "none";
+          };
+          document.getElementById("signout-confirm").onclick = function() {
+            modal.style.display = "none";
+            clearAuth();
+            showLoginScreen();
+            bindLoginScreen();
+          };
+        }
+      };
+    }
+
+
+    const STEP_NAMES=["Bill Details","Transport","Purchase Order","Add Products","Final Bill"];
+
+    function fmtDate(v){
+      // Display format — YYYY-MM-DD (same as date picker value)
+      if(!v)return"";
+      return v;
+    }
+
+    function convertDateToCurl(v){
+      // Send YYYY-MM-DD format directly to the API
+      if(!v)return"";
+      return v;
+    }
+    function inr(n){return"₹"+parseFloat(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});}
+    function esc(v){return String(v||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");}
+    function calc(p){
+      const q=parseFloat(p.qty)||0,c=parseFloat(p.cost)||0,g=parseFloat(p.gst)||0;
+      const base=q*c,gstA=base*g/100;
+      return{base,gstA,total:base+gstA};
+    }
+    function GT(){
+      return S.products.reduce((a,p)=>{const c=calc(p);return{base:a.base+c.base,gst:a.gst+c.gstA,total:a.total+c.total};},{base:0,gst:0,total:0});
+    }
+
+    function applyTheme(){document.body.classList.toggle("dark",S.dark);}
+
+    function render(){
+      applyTheme();
+      document.getElementById("app").innerHTML=S.done?renderDone():renderApp();
+      bind();
+    }
+
+    function renderApp(){
+      const stepFns=[renderBill,renderTr,renderPOPreview,renderProducts,renderFinalBill];
+      return`${topBar()}<div class="body fade-in" id="body">${stepFns[S.step]()}</div>${bottomBar()}`;
+    }
+
+    /* ── TOP BAR ── */
+    function topBar(){
+      const titles=["Bill Details","Transport Details","Purchase Order","Add Products","Final Bill"];
+      const title=titles[S.step];
+      const totalDots=5;
+      const dots=Array.from({length:totalDots},(_,i)=>`<div class="s-dot${i===S.step?" active":i<S.step?" done":""}"></div>`).join("");
+      return`<div class="topbar"><div class="topbar-inner">
+        <div class="top-row">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:34px;height:34px;border-radius:10px;background:var(--btn-blue);display:flex;align-items:center;justify-content:center;font-size:17px;">📋</div>
+            <div>
+              <div style="font-size:15px;font-weight:700;color:#ffffff;line-height:1.1;">PO Entry</div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.60);">Purchase Orders</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="step-badge">Step ${S.step+1}/${totalDots}</span>
+            <!-- Settings/Zebra feature hidden — <button class="theme-toggle" id="settings-btn" title="Settings">⚙️</button> -->
+            <button class="theme-toggle" id="theme-btn">${S.dark?"☀️":"🌙"}</button>
+          </div>
+        </div>
+        <div class="step-title">${title}</div>
+        <div class="stepper">${dots}</div>
+      </div></div>`;
+    }
+
+    /* ── BOTTOM BAR ── */
+    function bottomBar(){
+      if(S.step===2||S.step===3||S.step===4)return"";
+      return`<div class="bottom-bar">
+        ${S.step>0?`<button class="btn-back" id="bb">← Back</button>`:""}
+        <button class="btn-next${S.step===0?" btn-full":""}" id="bn">Continue →</button>
+      </div>`;
+    }
+
+    /* ── STEP 0: BILL DETAILS ── */
+    function renderBill(){
+      const b=S.bill;
+      return`
+      <div class="sec-hdr"><div class="sec-icon blue">🧾</div><span class="sec-lbl">Bill Information</span></div>
+      <div class="field">
+        <label>Party Bill Number <span class="req">*</span></label>
+        <div class="inp-wrap"><span class="inp-icon">#</span>
+        <input id="bill-num" class="ic" type="text" placeholder="e.g. INV-2024-001" value="${esc(b.num)}" autocomplete="off"/></div>
+        <div class="err-msg" id="err-num"></div>
+      </div>
+      <div class="field">
+        <label>Bill Date <span class="req">*</span></label>
+        <div class="inp-wrap"><span class="inp-icon">📅</span>
+        <input id="bill-date" class="ic" type="date" value="${esc(b.date)}"/></div>
+        <div class="err-msg" id="err-date"></div>
+      </div>
+      <div class="field">
+        <label>Party Name <span class="req">*</span></label>
+        <div class="inp-wrap"><span class="inp-icon">🏢</span>
+        <input id="bill-party" class="ic" type="text" placeholder="e.g. ABC Traders" value="${esc(b.party)}" autocomplete="off"/></div>
+        <div class="err-msg" id="err-party"></div>
+      </div>
+      <div class="field">
+        <label>Mobile Number or GST Number <span class="req">*</span></label>
+        <div class="inp-wrap"><span class="inp-icon">📱</span>
+        <input id="bill-mobile" class="ic" type="text" placeholder="e.g. 9876543210 or 27ACKPS7763E1Z6" value="${esc(b.mobile)}" autocomplete="off"/></div>
+        <div style="font-size:12px;color:var(--text2);margin-top:5px;padding-left:2px;">
+          Enter mobile number OR GST number — either one is accepted.
+        </div>
+        <div class="err-msg" id="err-mobile"></div>
+      </div>`;
+    }
+
+    /* ── STEP 1: TRANSPORT (all optional) ── */
+    function renderTr(){
+      const t=S.tr;
+      return`
+      <div class="sec-hdr"><div class="sec-icon orange">🚛</div><span class="sec-lbl">Transport Details <span style="font-size:12px;color:var(--text3);font-weight:400;">(Optional)</span></span></div>
+      <div class="field">
+        <label>Transport Name</label>
+        <div class="inp-wrap"><span class="inp-icon">🚚</span>
+        <input id="tn" class="ic" type="text" placeholder="e.g. DTDC, Blue Dart" value="${esc(t.name)}" autocomplete="off"/></div>
+      </div>
+      <div class="field">
+        <label>Builty Number</label>
+        <div class="inp-wrap"><span class="inp-icon">📄</span>
+        <input id="tb" class="ic" type="text" placeholder="e.g. BLT-00123" value="${esc(t.builty)}" autocomplete="off"/></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label>Transport Fare (₹)</label>
+          <input id="tf" type="number" placeholder="0.00" value="${esc(t.fare)}"/>
+        </div>
+        <div class="field">
+          <label>Parcel Quantity</label>
+          <input id="tp" type="number" placeholder="0" value="${esc(t.parcel)}"/>
+        </div>
+      </div>
+      <div style="background:rgba(26,46,94,0.06);border:1px solid var(--border2);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--text2);">
+        💡 All fields are optional — leave blank if not applicable.
+      </div>`;
+    }
+
+    /* ── STEP 2: PURCHASE ORDER PREVIEW ── */
+    function renderPOPreview(){
+      if(S.poConfirmed) return renderPOConfirmed();
+      const gt=GT();
+      const tf=parseFloat(S.tr.fare)||0;
+      return`
+      <div class="bill-preview">
+        <div class="bill-top">
+          <div class="bill-top-title">Purchase Order</div>
+          <div class="bill-top-sub">#${S.bill.num||"—"} &nbsp;•&nbsp; ${fmtDate(S.bill.date)||"—"}</div>
+        </div>
+        <div class="bill-body">
+          <div class="bill-section-title">Bill Details</div>
+          <div class="bill-row"><span class="bill-key">Bill No.</span><span class="bill-val">${esc(S.bill.num)||"—"}</span></div>
+          <div class="bill-row"><span class="bill-key">Date</span><span class="bill-val">${fmtDate(S.bill.date)||"—"}</span></div>
+          <div class="bill-row"><span class="bill-key">Party</span><span class="bill-val">${esc(S.bill.party)||"—"}</span></div>
+          <div class="bill-row"><span class="bill-key">Mobile / GST</span><span class="bill-val">${esc(S.bill.mobile)||"—"}</span></div>
+          ${S.tr.name||S.tr.fare?`
+          <div class="bill-section-title">Transport</div>
+          ${S.tr.name?`<div class="bill-row"><span class="bill-key">Transport</span><span class="bill-val">${esc(S.tr.name)}</span></div>`:""}
+          ${S.tr.builty?`<div class="bill-row"><span class="bill-key">Builty No.</span><span class="bill-val">${esc(S.tr.builty)}</span></div>`:""}
+          ${S.tr.fare?`<div class="bill-row"><span class="bill-key">Fare</span><span class="bill-val">${inr(S.tr.fare)}</span></div>`:""}
+          ${S.tr.parcel?`<div class="bill-row"><span class="bill-key">Parcels</span><span class="bill-val">${S.tr.parcel} pcs</span></div>`:""}
+          `:""}
+          ${S.products.length>0?`
+          <div class="bill-section-title">Products (${S.products.length})</div>
+          ${S.products.map((p,i)=>{const c=calc(p);return`<div class="bill-row"><span class="bill-key">${i+1}. ${esc(p.name)}${p.size?" ("+esc(p.size)+")":""}</span><span class="bill-val">${inr(c.total)}</span></div>`;}).join("")}
+          <div class="bill-section-title">Amount</div>
+          <div class="bill-row"><span class="bill-key">Base</span><span class="bill-val">${inr(gt.base)}</span></div>
+          <div class="bill-row"><span class="bill-key">GST</span><span class="bill-val">${inr(gt.gst)}</span></div>
+          ${tf?`<div class="bill-row"><span class="bill-key">Transport</span><span class="bill-val">${inr(tf)}</span></div>`:""}
+          <div class="bill-row" style="padding-top:10px"><span class="bill-key" style="color:var(--orange);font-weight:700;font-size:15px">TOTAL</span><span class="bill-val" style="color:var(--orange);font-weight:800;font-size:17px">${inr(gt.total+tf)}</span></div>
+          `:""}
+        </div>
+      </div>
+
+      <div style="margin-bottom:120px;display:flex;flex-direction:column;gap:10px;">
+        <button class="btn-grey" id="btn-edit-po" style="width:100%;padding:14px;font-size:14px;">✏️ Edit Bill / Transport Details</button>
+        <button class="btn-orange" id="btn-confirm-po" style="width:100%;padding:16px;font-size:15px;">✓ Confirm &amp; Create PO</button>
+      </div>`;
+    }
+
+    /* ── PO CONFIRMED: shows loading → success → add products ── */
+    function renderPOConfirmed(){
+      const gt=GT();
+      const tf=parseFloat(S.tr.fare)||0;
+      const final=gt.total+tf;
+
+      // Loading state — API call in progress
+      if(S.apiState==="loading"){
+        return`
+        <div class="success fade-in" style="min-height:auto;padding:40px 0 20px;">
+          <div style="width:64px;height:64px;border-radius:50%;border:4px solid rgba(59,130,246,0.2);border-top-color:var(--blue2);animation:spin 0.8s linear infinite;margin:0 auto 24px;"></div>
+          <div style="font-size:18px;font-weight:700;color:var(--text);margin-bottom:8px;text-align:center;">Creating Purchase Order...</div>
+          <div style="font-size:14px;color:var(--text2);text-align:center;">Please wait, syncing with Odoo</div>
+        </div>
+        <style>@keyframes spin{to{transform:rotate(360deg)}}</style>`;
+      }
+
+      // Error state — API failed, show retry
+      if(S.apiState==="error"){
+        return`
+        <div class="success fade-in" style="min-height:auto;padding:30px 0 20px;">
+          <div style="width:72px;height:72px;border-radius:50%;background:rgba(224,60,60,0.1);border:2px solid rgba(224,60,60,0.4);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 20px;">✕</div>
+          <div style="font-size:20px;font-weight:800;color:var(--text);margin-bottom:8px;text-align:center;">PO Creation Failed</div>
+          <div style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:8px;text-align:center;">
+            Could not connect to Odoo.<br/>Please check your connection and try again.
+          </div>
+        </div>
+        <div class="r-card" style="margin-bottom:16px;border-color:rgba(224,60,60,0.3);">
+          <div style="font-size:12px;font-weight:600;color:var(--red);margin-bottom:6px;">Error Details</div>
+          <div style="font-size:13px;color:var(--text2);">${esc(S.apiError)||"Connection failed"}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:120px;">
+          <button class="btn-orange" id="btn-retry-po" style="width:100%;padding:16px;font-size:15px;">↺ Retry — Create PO Again</button>
+          <button class="btn-grey" id="btn-edit-po" style="width:100%;padding:14px;font-size:14px;">✏️ Edit Details</button>
+        </div>`;
+      }
+
+      // Success state — PO created, show PO ID and next action
+      return`
+      <div class="success fade-in" style="min-height:auto;padding:30px 0 20px;">
+        <div class="success-ring">✓</div>
+        <div style="font-size:22px;font-weight:800;color:var(--text);margin-bottom:8px;">Purchase Order Created!</div>
+        <div style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:24px;text-align:center;">
+          PO <span style="color:var(--orange);font-weight:700;">#${esc(S.bill.num)}</span> has been created in Odoo.<br/>
+          ${S.poId?`Odoo PO ID: <span style="color:var(--green);font-weight:700;">${S.poId}</span>`:""}
+        </div>
+      </div>
+      <div class="r-card gold" style="margin-bottom:16px;">
+        <div class="r-title gold">Summary</div>
+        <div class="r-row"><span class="r-key">Bill No.</span><span class="r-val">${esc(S.bill.num)}</span></div>
+        <div class="r-row"><span class="r-key">Date</span><span class="r-val">${fmtDate(S.bill.date)}</span></div>
+        <div class="r-row"><span class="r-key">Party</span><span class="r-val">${esc(S.bill.party)}</span></div>
+        <div class="r-row"><span class="r-key">Mobile / GST</span><span class="r-val">${esc(S.bill.mobile)}</span></div>
+        ${S.tr.name?`<div class="r-row"><span class="r-key">Transport</span><span class="r-val">${esc(S.tr.name)}</span></div>`:""}
+        ${tf?`<div class="r-row"><span class="r-key">Transport Fare</span><span class="r-val">${inr(tf)}</span></div>`:""}
+        <div class="r-div"></div>
+        <div style="display:flex;justify-content:space-between;font-weight:800;color:var(--gold);font-size:17px;"><span>Grand Total</span><span>${inr(final)}</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:120px;">
+        <button class="btn-orange" id="btn-add-products" style="width:100%;padding:16px;font-size:15px;">📦 Add Products to this PO</button>
+        <button class="btn-grey" id="btn-exit-po" style="width:100%;padding:14px;font-size:14px;">✕ Exit — Done for now</button>
+      </div>`;
+    }
+
+    /* ── STEP 3: ADD PRODUCTS ── */
+    function renderProducts(){
+      if(S.prodState==="verify") return renderProductVerify();
+      if(S.prodState==="addMore") return renderAddMore();
+      return renderProductForm();
+    }
+
+    function renderProductForm(){
+      const p=S.currentProd;
+      const cv=calc(p);
+      const showCalc=p.qty||p.cost;
+      fetchCategories(); // trigger fetch if not yet loaded
+      const catOpts = !catsLoaded
+        ? `<option value="">⏳ Loading categories...</option>`
+        : CATS.map(c=>`<option value="${c}"${p.cat===c?" selected":""}>${c}</option>`).join("");
+      const gstPills=["0","5","12","18","28"].map(g=>`<button class="gst-pill${p.gst===g?" active":""}" data-g="${g}">${g}%</button>`).join("");
+      return`
+      <div class="sec-hdr"><div class="sec-icon green">📦</div><span class="sec-lbl">${S.editingId?"Edit Product":"Add Product"}</span></div>
+      <div class="prod-form">
+        <div class="field">
+          <label>Product Name <span class="req">*</span></label>
+          <input id="pn" type="text" placeholder="Enter product name" value="${esc(p.name)}" autocomplete="off"/>
+          <div class="err-msg" id="err-pn"></div>
+        </div>
+        <div class="field">
+          <label>Size / Variant <span style="color:var(--text3);font-size:12px;">(optional)</span></label>
+          <input id="ps" type="text" placeholder="e.g. Large, 500ml, XL" value="${esc(p.size)}" autocomplete="off"/>
+        </div>
+        <div class="field">
+          <label>POS Category</label>
+          <div style="position:relative">
+            <select id="pc"><option value="">Select category…</option>${catOpts}</select>
+            <span class="sel-arrow">▾</span>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Quantity <span class="req">*</span></label><input id="pq" type="number" placeholder="0" value="${esc(p.qty)}"/></div>
+          <div class="field"><label>Unit Cost (₹) <span class="req">*</span></label><input id="pco" type="number" placeholder="0.00" value="${esc(p.cost)}"/></div>
+        </div>
+        <div class="field">
+          <label>GST Rate <span style="color:var(--text3);font-size:12px;">(default 5%)</span></label>
+          <div class="gst-row">${gstPills}</div>
+        </div>
+        ${showCalc?`<div class="calc-box">
+          <div class="calc-row"><span>Base (${p.qty||0} × ₹${p.cost||0})</span><span style="color:var(--text)">${inr(cv.base)}</span></div>
+          <div class="calc-row"><span>GST @ ${p.gst}%</span><span style="color:var(--text)">${inr(cv.gstA)}</span></div>
+          <div class="calc-total"><span>Line Total</span><span>${inr(cv.total)}</span></div>
+        </div>`:""}
+      </div>
+      <div class="bottom-bar">
+        <button class="btn-back" id="btn-back-po">← Back</button>
+        <button class="btn-next" id="btn-verify-prod">Verify Product →</button>
+      </div>`;
+    }
+
+    function renderProductVerify(){
+      const p=S.currentProd;
+      const c=calc(p);
+
+      // Loading state
+      if(S.prodApiState==="loading"){
+        return`
+        <div class="success fade-in" style="min-height:auto;padding:40px 0 20px;">
+          <div style="width:64px;height:64px;border-radius:50%;border:4px solid rgba(59,130,246,0.2);border-top-color:var(--blue2);animation:spin 0.8s linear infinite;margin:0 auto 24px;"></div>
+          <div style="font-size:18px;font-weight:700;color:var(--text);margin-bottom:8px;text-align:center;">Adding Product to PO...</div>
+          <div style="font-size:14px;color:var(--text2);text-align:center;">Syncing <b>${esc(p.name)}</b> with Odoo</div>
+        </div>
+        <style>@keyframes spin{to{transform:rotate(360deg)}}</style>`;
+      }
+
+      // Error state
+      if(S.prodApiState==="error"){
+        return`
+        <div class="success fade-in" style="min-height:auto;padding:30px 0 20px;">
+          <div style="width:72px;height:72px;border-radius:50%;background:rgba(224,60,60,0.1);border:2px solid rgba(224,60,60,0.4);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 20px;">✕</div>
+          <div style="font-size:20px;font-weight:800;color:var(--text);margin-bottom:8px;text-align:center;">Failed to Add Product</div>
+          <div style="font-size:14px;color:var(--text2);line-height:1.7;text-align:center;">
+            Could not add <b>${esc(p.name)}</b> to PO #${esc(S.bill.num)}.<br/>Please try again.
+          </div>
+        </div>
+        <div class="r-card" style="margin-bottom:16px;border-color:rgba(224,60,60,0.3);">
+          <div style="font-size:12px;font-weight:600;color:var(--red);margin-bottom:6px;">Error Details</div>
+          <div style="font-size:13px;color:var(--text2);">${esc(S.prodApiError)||"Connection failed"}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:120px;">
+          <button class="btn-orange" id="btn-retry-prod" style="width:100%;padding:16px;font-size:15px;">↺ Retry — Add Product Again</button>
+          <button class="btn-grey" id="btn-edit-prod" style="width:100%;padding:14px;font-size:14px;">✏️ Edit Product</button>
+        </div>`;
+      }
+
+      // Default verify state
+      return`
+      <div class="sec-hdr"><div class="sec-icon green">✅</div><span class="sec-lbl">Verify Product</span></div>
+      <div class="verify-card">
+        <div class="verify-title">📦 Confirm this product?</div>
+        <div class="r-row"><span class="r-key">Product</span><span class="r-val">${esc(p.name)||"—"}</span></div>
+        ${p.size?`<div class="r-row"><span class="r-key">Size</span><span class="r-val">${esc(p.size)}</span></div>`:""}
+        <div class="r-row"><span class="r-key">Category</span><span class="r-val">${esc(p.cat)||"—"}</span></div>
+        <div class="r-div"></div>
+        <div class="r-row"><span class="r-key">Qty × Rate</span><span class="r-val">${p.qty||0} × ₹${p.cost||0}</span></div>
+        <div class="r-row"><span class="r-key">GST ${p.gst}%</span><span class="r-val">${inr(c.gstA)}</span></div>
+        <div class="r-div"></div>
+        <div class="r-row"><span class="r-key" style="font-weight:700;color:var(--text)">Line Total</span><span class="r-val" style="font-size:18px;font-weight:800;color:var(--orange)">${inr(c.total)}</span></div>
+      </div>
+      <div class="bottom-bar">
+        <button class="btn-back" id="btn-edit-prod">✏️ Edit</button>
+        <button class="btn-next" id="btn-confirm-prod">✓ Confirm & Add to PO →</button>
+      </div>`;
+    }
+
+    function renderAddMore(){
+      const gt=GT();
+      const savedProds=S.products;
+      const res=S.lastProductResponse;
+
+      // Debug — log what API returned so we can see in Android logcat
+      console.log("[Label] lastProductResponse:", JSON.stringify(res ? {
+        product_name: res.product_name,
+        has_label_uri: !!res.label_image_data_uri,
+        label_uri_length: res.label_image_data_uri ? res.label_image_data_uri.length : 0,
+        has_zpl: !!res.zpl_data,
+        selling_price: res.selling_price,
+        barcode: res.barcode
+      } : null));
+
+      // Build label card
+      const labelCard = res ? `
+      <div class="r-card" style="margin-bottom:14px;border-color:rgba(14,158,110,0.3);overflow:hidden;">
+        <div class="r-title green" style="margin-bottom:12px;">✅ Product Added Successfully</div>
+
+        <!-- labelArea — screenshotted by html2canvas for print/share -->
+        <div id="labelArea" style="background:#fff;padding:12px;border-radius:10px;margin-bottom:12px;min-height:60px;display:flex;align-items:center;justify-content:center;">
+          ${res.label_image_data_uri
+            ? `<img id="label-img-main" src="${res.label_image_data_uri}" alt="Product Label"
+                 style="max-width:100%;height:auto;display:block;border-radius:6px;"
+                 onload="document.getElementById('label-load-status').textContent='✓ Label ready';document.getElementById('label-load-status').style.color='var(--green)';"
+                 onerror="document.getElementById('label-load-status').textContent='⚠ Label image failed to load';document.getElementById('label-load-status').style.color='var(--red)';"/>`
+            : `<div style="padding:20px;text-align:center;background:#f5f6fa;border-radius:8px;border:1px solid #e0e4f0;width:100%;">
+                 <div style="font-size:16px;font-weight:700;color:#1a2e5e;margin-bottom:8px;">${esc(res.product_name||"")}</div>
+                 ${res.barcode?`<div style="font-family:monospace;font-size:13px;color:#6b7a99;margin-bottom:6px;">${esc(res.barcode)}</div>`:""}
+                 ${res.selling_price?`<div style="font-size:18px;font-weight:800;color:#e8630a;">MRP: ₹${res.selling_price}</div>`:""}
+                 <div style="font-size:11px;color:var(--red);margin-top:8px;">No label image in API response</div>
+               </div>`
+          }
+        </div>
+
+        <!-- Load status indicator -->
+        <div id="label-load-status" style="font-size:11px;color:var(--text3);text-align:center;margin-bottom:10px;">
+          ${res.label_image_data_uri ? "⏳ Loading label..." : ""}
+        </div>
+
+        <!-- Print and Share buttons -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+          <button id="btn-print-label"
+            style="padding:14px 8px;font-size:14px;font-weight:700;border:none;border-radius:14px;background:linear-gradient(135deg,#1a2e5e,#2d4a8a);color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 4px 16px rgba(26,46,94,0.30);transition:all 0.2s;">
+            🖨 Print
+          </button>
+          <button id="btn-share-label"
+            style="padding:14px 8px;font-size:14px;font-weight:700;border:none;border-radius:14px;background:linear-gradient(135deg,#1a2e5e,#2d4a8a);color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 4px 16px rgba(26,46,94,0.30);transition:all 0.2s;">
+            📤 Share
+          </button>
+        </div>
+
+        <div class="r-row"><span class="r-key">Product</span><span class="r-val">${esc(res.product_name||"")}</span></div>
+        ${res.barcode?`<div class="r-row"><span class="r-key">Barcode</span><span class="r-val" style="font-family:monospace;font-size:12px;">${esc(res.barcode)}</span></div>`:""}
+        ${res.selling_price?`<div class="r-row"><span class="r-key">Selling Price</span><span class="r-val" style="color:var(--orange);font-weight:700;">${inr(res.selling_price)}</span></div>`:""}
+        ${res.cost_price?`<div class="r-row"><span class="r-key">Cost Price</span><span class="r-val">${inr(res.cost_price)}</span></div>`:""}
+        ${res.quantity?`<div class="r-row"><span class="r-key">Quantity</span><span class="r-val">${res.quantity}</span></div>`:""}
+        ${res.gst_percent?`<div class="r-row"><span class="r-key">GST</span><span class="r-val">${res.gst_percent}%</span></div>`:""}
+        ${res.message?`<div style="font-size:12px;color:var(--green);margin-top:8px;padding:8px 10px;background:rgba(14,158,110,0.08);border-radius:8px;">${esc(res.message)}</div>`:""}
+      </div>` : "";
+
+      return`
+      <div class="success fade-in" style="min-height:auto;padding:20px 0 10px;">
+        <div class="success-ring">📦</div>
+        <div style="font-size:22px;font-weight:800;color:var(--text);margin-bottom:8px;">Product Added!</div>
+        <div style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:16px;text-align:center;">
+          Added to PO <span style="color:var(--orange);font-weight:700;">#${esc(S.bill.num)}</span>
+        </div>
+      </div>
+      ${labelCard}
+      <div class="r-card green" style="margin-bottom:16px;">
+        <div class="r-title green">All Products (${savedProds.length})</div>
+        <div class="r-row"><span class="r-key">Total Items</span><span class="r-val" style="font-size:16px;font-weight:800;color:var(--text);">${savedProds.length} item${savedProds.length>1?"s":""}</span></div>
+        ${savedProds.map((p,i)=>{
+          const cv=calc(p);
+          return`<div class="r-row"><span class="r-key">${i+1}. ${esc(p.name)}${p.size?" ("+esc(p.size)+")":""}</span><span class="r-val">${inr(cv.total)}</span></div>`;
+        }).join("")}
+        <div class="r-div"></div>
+        <div style="display:flex;justify-content:space-between;font-weight:800;color:var(--green);font-size:17px;"><span>Products Total</span><span>${inr(gt.total)}</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:120px;">
+        <button class="btn-orange" id="btn-add-one-more" style="width:100%;padding:16px;font-size:15px;">+ Add Another Product</button>
+        <button class="btn-green" id="btn-no-more" style="width:100%;padding:14px;font-size:15px;font-weight:700;">✦ Confirm &amp; Save</button>
+      </div>`;
+    }
+
+    /* ── STEP 4: FINAL BILL ── */
+    function renderFinalBill(){
+      const gt=GT();
+      const tf=parseFloat(S.tr.fare)||0;
+      const final=gt.total+tf;
+      return`
+      <div class="r-card blue">
+        <div class="r-title blue">📄 Bill Details</div>
+        <div class="r-row"><span class="r-key">Bill No.</span><span class="r-val">${esc(S.bill.num)||"—"}</span></div>
+        <div class="r-row"><span class="r-key">Date</span><span class="r-val">${fmtDate(S.bill.date)||"—"}</span></div>
+        <div class="r-row"><span class="r-key">Party</span><span class="r-val">${esc(S.bill.party)||"—"}</span></div>
+      </div>
+      ${S.tr.name||S.tr.fare?`
+      <div class="r-card orange">
+        <div class="r-title orange">🚛 Transport</div>
+        ${S.tr.name?`<div class="r-row"><span class="r-key">Name</span><span class="r-val">${esc(S.tr.name)}</span></div>`:""}
+        ${S.tr.builty?`<div class="r-row"><span class="r-key">Builty No.</span><span class="r-val">${esc(S.tr.builty)}</span></div>`:""}
+        ${S.tr.fare?`<div class="r-row"><span class="r-key">Fare</span><span class="r-val">${inr(S.tr.fare)}</span></div>`:""}
+        ${S.tr.parcel?`<div class="r-row"><span class="r-key">Parcels</span><span class="r-val">${S.tr.parcel}</span></div>`:""}
+      </div>`:""}
+      ${S.products.length>0?`
+      <div class="r-card green">
+        <div class="r-title green">📦 Products (${S.products.length})</div>
+        ${S.products.map((p,i)=>{
+          const c=calc(p);
+          return`${i>0?'<div class="r-div"></div>':""}
+          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px;">${i+1}. ${esc(p.name)||"Unnamed"}${p.size?` <span style="font-weight:500;color:var(--text2)">(${esc(p.size)})</span>`:""}</div>
+          <div class="r-row"><span class="r-key">Qty × Rate</span><span class="r-val">${p.qty||0} × ₹${p.cost||0}</span></div>
+          <div class="r-row"><span class="r-key">GST ${p.gst}%</span><span class="r-val">${inr(c.gstA)}</span></div>
+          <div class="r-row"><span class="r-key">Line Total</span><span class="r-val" style="color:var(--orange)">${inr(c.total)}</span></div>`;
+        }).join("")}
+      </div>`:""}
+      <div class="r-card gold">
+        <div class="r-title gold">💰 Amount Summary</div>
+        <div class="r-row"><span class="r-key">Base Amount</span><span class="r-val">${inr(gt.base)}</span></div>
+        <div class="r-row"><span class="r-key">Total GST</span><span class="r-val">${inr(gt.gst)}</span></div>
+        ${tf?`<div class="r-row"><span class="r-key">Transport</span><span class="r-val">${inr(tf)}</span></div>`:""}
+        <div class="grand-box">
+          <span style="font-size:15px;font-weight:800;color:#fff;">Grand Total</span>
+          <span style="font-size:24px;font-weight:800;color:#fff;">${inr(final)}</span>
+        </div>
+      </div>
+      <div class="bottom-bar">
+        <button class="btn-next btn-full" id="btn-confirm-save">✦ Confirm &amp; Save</button>
+      </div>`;
+    }
+
+    /* ── DONE ── */
+    function renderDone(){
+      const gt=GT();
+      const tf=parseFloat(S.tr.fare)||0;
+      const final=gt.total+tf;
+      return`<div class="success fade-in">
+        <div class="success-ring">✓</div>
+        <div style="font-size:24px;font-weight:800;color:var(--text);margin-bottom:8px;">PO Created!</div>
+        <div style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:24px;">Purchase Order <span style="color:var(--orange)">#${esc(S.bill.num)||"—"}</span> saved successfully.</div>
+        <div class="r-card gold" style="width:100%;text-align:left">
+          <div class="r-title gold">Summary</div>
+          <div class="r-row"><span class="r-key">Party</span><span class="r-val">${esc(S.bill.party)||"—"}</span></div>
+          <div class="r-row"><span class="r-key">Products</span><span class="r-val">${S.products.length} item(s)</span></div>
+          <div class="r-row"><span class="r-key">Base</span><span class="r-val">${inr(gt.base)}</span></div>
+          <div class="r-row"><span class="r-key">GST</span><span class="r-val">${inr(gt.gst)}</span></div>
+          <div class="r-div"></div>
+          <div style="display:flex;justify-content:space-between;font-weight:800;color:var(--gold);font-size:17px"><span>Grand Total</span><span>${inr(final)}</span></div>
+        </div>
+        <button class="new-btn" id="np">🏠 Back to Home</button>
+      </div>`;
+    }
+
+    /* ── SAVE / VALIDATE ── */
+    function validateBill(){
+      let ok=true;
+      const num=document.getElementById("bill-num");
+      const date=document.getElementById("bill-date");
+      const party=document.getElementById("bill-party");
+      const mobile=document.getElementById("bill-mobile");
+      const eNum=document.getElementById("err-num");
+      const eDate=document.getElementById("err-date");
+      const eParty=document.getElementById("err-party");
+      const eMobile=document.getElementById("err-mobile");
+
+      // Validate bill number
+      if(!num||!num.value.trim()){
+        if(num)num.classList.add("err");
+        if(eNum)eNum.textContent="Bill number is required";
+        ok=false;
+      } else {
+        const val=num.value.trim();
+        const onlyAlpha=/^[a-zA-Z\s]+$/.test(val);
+        if(onlyAlpha){
+          num.classList.add("err");
+          if(eNum)eNum.textContent="Invalid format — use e.g. INV-001, PO-2024-05";
+          ok=false;
+        } else {
+          num.classList.remove("err");
+          if(eNum)eNum.textContent="";
+        }
+      }
+
+      // Validate bill date
+      if(!date||!date.value){
+        if(date)date.classList.add("err");
+        if(eDate)eDate.textContent="Bill date is required";
+        ok=false;
+      } else {
+        if(date)date.classList.remove("err");
+        if(eDate)eDate.textContent="";
+      }
+
+      // Validate party name
+      if(!party||!party.value.trim()){
+        if(party)party.classList.add("err");
+        if(eParty)eParty.textContent="Party name is required";
+        ok=false;
+      } else {
+        if(party)party.classList.remove("err");
+        if(eParty)eParty.textContent="";
+      }
+
+      // Validate mobile or GST number
+      if(!mobile||!mobile.value.trim()){
+        if(mobile)mobile.classList.add("err");
+        if(eMobile)eMobile.textContent="Mobile number or GST number is required";
+        ok=false;
+      } else {
+        if(mobile)mobile.classList.remove("err");
+        if(eMobile)eMobile.textContent="";
+      }
+
+      return ok;
+    }
+
+    function saveBill(){
+      const n=document.getElementById("bill-num");
+      const d=document.getElementById("bill-date");
+      const p=document.getElementById("bill-party");
+      const m=document.getElementById("bill-mobile");
+      if(n)S.bill.num=n.value.trim();
+      if(d)S.bill.date=d.value;
+      if(p)S.bill.party=p.value.trim();
+      if(m)S.bill.mobile=m.value.trim();
+    }
+
+    function saveTr(){
+      const a=document.getElementById("tn"),b=document.getElementById("tb"),c=document.getElementById("tf"),d=document.getElementById("tp");
+      if(a)S.tr.name=a.value;if(b)S.tr.builty=b.value;if(c)S.tr.fare=c.value;if(d)S.tr.parcel=d.value;
+    }
+
+    function saveProdForm(){
+      const pn=document.getElementById("pn"),ps=document.getElementById("ps"),pc=document.getElementById("pc"),pq=document.getElementById("pq"),pco=document.getElementById("pco");
+      if(pn)S.currentProd.name=pn.value.trim();
+      if(ps)S.currentProd.size=ps.value.trim();
+      if(pc)S.currentProd.cat=pc.value;
+      if(pq)S.currentProd.qty=pq.value;
+      if(pco)S.currentProd.cost=pco.value;
+    }
+
+    function validateProd(){
+      let ok=true;
+      const pn=document.getElementById("pn"),pq=document.getElementById("pq"),pco=document.getElementById("pco");
+      const epn=document.getElementById("err-pn");
+      if(!pn||!pn.value.trim()){if(pn)pn.classList.add("err");if(epn)epn.textContent="Product name required";ok=false;}
+      else{if(pn)pn.classList.remove("err");if(epn)epn.textContent="";}
+      if(!pq||!pq.value){if(pq)pq.classList.add("err");ok=false;}else{if(pq)pq.classList.remove("err");}
+      if(!pco||!pco.value){if(pco)pco.classList.add("err");ok=false;}else{if(pco)pco.classList.remove("err");}
+      return ok;
+    }
+
+    function editProduct(id){
+      const p=S.products.find(x=>x.id===id);
+      if(!p)return;
+      S.editingId=id;
+      S.currentProd={...p};
+      S.prodState="form";
+      render();
+    }
+
+    function refreshCalc(){
+      const pq=document.getElementById("pq"),pco=document.getElementById("pco");
+      if(pq)S.currentProd.qty=pq.value;
+      if(pco)S.currentProd.cost=pco.value;
+      const c=calc(S.currentProd);
+      const show=S.currentProd.qty||S.currentProd.cost;
+      let box=document.querySelector(".calc-box");
+      const html=`<div class="calc-row"><span>Base (${S.currentProd.qty||0} × ₹${S.currentProd.cost||0})</span><span style="color:var(--text)">${inr(c.base)}</span></div>
+        <div class="calc-row"><span>GST @ ${S.currentProd.gst}%</span><span style="color:var(--text)">${inr(c.gstA)}</span></div>
+        <div class="calc-total"><span>Line Total</span><span>${inr(c.total)}</span></div>`;
+      if(show){
+        if(box)box.innerHTML=html;
+        else{box=document.createElement("div");box.className="calc-box";box.innerHTML=html;const ar=document.querySelector(".action-row");if(ar)ar.before(box);}
+      }else if(box)box.remove();
+    }
+
+    function ripple(e,el){
+      const r=document.createElement("span");r.className="ripple";
+      const rc=el.getBoundingClientRect();
+      r.style.left=(e.clientX-rc.left-70)+"px";r.style.top=(e.clientY-rc.top-70)+"px";
+      el.appendChild(r);setTimeout(()=>r.remove(),600);
+    }
+
+    /* ── BIND ── */
+    function bind(){
+      const tb=document.getElementById("theme-btn");
+      if(tb)tb.onclick=()=>{S.dark=!S.dark;render();};
+
+      // step 0 back/next
+      const bb=document.getElementById("bb");
+      const bn=document.getElementById("bn");
+      if(bb)bb.onclick=()=>{S.step--;render();};
+      if(bn)bn.onclick=e=>{
+        ripple(e,bn);
+        if(S.step===0){
+          saveBill();
+          if(!validateBill())return;
+          bn.style.background="linear-gradient(135deg,var(--green),#0a8a5e)";
+          bn.style.boxShadow="0 8px 25px rgba(14,158,110,0.28)";
+          setTimeout(()=>{S.step=1;render();},350);
+        } else if(S.step===1){
+          saveTr();
+          bn.style.background="linear-gradient(135deg,var(--green),#0a8a5e)";
+          bn.style.boxShadow="0 8px 25px rgba(14,158,110,0.28)";
+          setTimeout(()=>{S.step=2;render();},350);
+        }
+      };
+
+      // PO Preview buttons
+      const btnConfirmPO=document.getElementById("btn-confirm-po");
+      if(btnConfirmPO)btnConfirmPO.onclick=e=>{
+        ripple(e,btnConfirmPO);
+        S.poConfirmed=true;
+        S.apiState="loading";
+        S.apiError="";
+        render();
+        createPO(); // call API immediately
+      };
+
+      const btnRetryPO=document.getElementById("btn-retry-po");
+      if(btnRetryPO)btnRetryPO.onclick=e=>{
+        ripple(e,btnRetryPO);
+        S.apiState="loading";
+        S.apiError="";
+        render();
+        createPO(); // retry API call
+      };
+
+      const btnEditPO=document.getElementById("btn-edit-po");
+      if(btnEditPO)btnEditPO.onclick=()=>{S.poConfirmed=false;S.step=0;render();};
+
+      const btnAddProd=document.getElementById("btn-add-products");
+      if(btnAddProd)btnAddProd.onclick=e=>{ripple(e,btnAddProd);S.step=3;S.prodState="form";S.currentProd=nP();render();};
+
+      const btnExitPO=document.getElementById("btn-exit-po");
+      if(btnExitPO)btnExitPO.onclick=()=>{
+        // Show confirmation modal — no products added yet
+        const modal=document.getElementById("confirm-modal");
+        if(modal)modal.classList.add("open");
+      };
+
+      // Confirm modal buttons
+      const confirmYes=document.getElementById("confirm-yes-btn");
+      const confirmNo=document.getElementById("confirm-no-btn");
+      if(confirmYes)confirmYes.onclick=()=>{
+        document.getElementById("confirm-modal").classList.remove("open");
+        S.done=true; render(); // skip final bill, go straight to done
+      };
+      if(confirmNo)confirmNo.onclick=()=>{
+        document.getElementById("confirm-modal").classList.remove("open");
+        // Go to add products
+        S.step=3;S.prodState="form";S.currentProd=nP();render();
+      };
+
+      // Product form
+      const btnVerifyProd=document.getElementById("btn-verify-prod");
+      if(btnVerifyProd)btnVerifyProd.onclick=e=>{
+        ripple(e,btnVerifyProd);
+        saveProdForm();
+        if(!validateProd())return;
+        S.prodState="verify";render();
+      };
+
+      const btnBackPO=document.getElementById("btn-back-po");
+      if(btnBackPO)btnBackPO.onclick=()=>{S.step=2;render();};
+
+      // Verify screen
+      const btnEditProd=document.getElementById("btn-edit-prod");
+      if(btnEditProd)btnEditProd.onclick=()=>{S.prodApiState="idle";S.prodApiError="";S.prodState="form";render();};
+
+      const btnConfirmProd=document.getElementById("btn-confirm-prod");
+      if(btnConfirmProd)btnConfirmProd.onclick=e=>{
+        ripple(e,btnConfirmProd);
+        S.prodApiState="loading";
+        S.prodApiError="";
+        render();
+        addProductToPO();
+      };
+
+      // Retry add product
+      const btnRetryProd=document.getElementById("btn-retry-prod");
+      if(btnRetryProd)btnRetryProd.onclick=e=>{
+        ripple(e,btnRetryProd);
+        S.prodApiState="loading";
+        S.prodApiError="";
+        render();
+        addProductToPO();
+      };
+
+      // Add more screen
+      const btnAddMore=document.getElementById("btn-add-one-more");
+      if(btnAddMore)btnAddMore.onclick=e=>{ripple(e,btnAddMore);S.prodApiState="idle";S.prodApiError="";S.lastProductResponse=null;S.prodState="form";S.currentProd=nP();render();};
+
+      const btnNoMore=document.getElementById("btn-no-more");
+      if(btnNoMore)btnNoMore.onclick=e=>{ripple(e,btnNoMore);S.done=true;render();};
+
+      // ── SHARED HELPER: capture #labelArea as PNG using html2canvas ──
+      // Waits for any images inside labelArea to fully load before capturing
+      function captureLabelArea(callback) {
+        const el = document.getElementById("labelArea");
+        if (!el) { alert("Label area not found"); return; }
+
+        const img = el.querySelector("img");
+
+        function doCapture() {
+          html2canvas(el, {
+            backgroundColor: "#ffffff",
+            scale: 2,
+            useCORS: true,
+            allowTaint: true,
+            logging: false,
+            imageTimeout: 15000
+          }).then(function(canvas) {
+            const dataUri = canvas.toDataURL("image/png");
+            const base64  = dataUri.split(",")[1];
+            callback(base64, dataUri, canvas);
+          }).catch(function(err) {
+            console.warn("html2canvas error:", err);
+            alert("Could not capture label: " + err.message);
+          });
+        }
+
+        if (img) {
+          if (img.complete && img.naturalWidth > 0) {
+            // Image already loaded — capture immediately
+            doCapture();
+          } else {
+            // Wait for image to finish loading
+            img.onload  = doCapture;
+            img.onerror = function() {
+              alert("Label image failed to load. Cannot capture.");
+            };
+          }
+        } else {
+          // No image — capture the fallback text card
+          doCapture();
+        }
+      }
+
+      // Helper: show/hide sub-screens
+      function showScreen(id) {
+        document.getElementById(id).style.display = "flex";
+        document.getElementById(id).style.flexDirection = "column";
+      }
+      function hideScreen(id) {
+        document.getElementById(id).style.display = "none";
+      }
+
+      // ── PRINT BUTTON → open Print sub-screen ──
+      const btnPrint = document.getElementById("btn-print-label");
+      if (btnPrint) btnPrint.onclick = function() {
+        const res = S.lastProductResponse;
+        btnPrint.textContent = "⏳ Loading...";
+        captureLabelArea(function(base64, dataUri) {
+          btnPrint.textContent = "🖨 Print";
+          btnPrint.style.background = "linear-gradient(135deg,#1a2e5e,#2d4a8a)";
+          document.getElementById("ps-preview-img").src = dataUri;
+          document.getElementById("ps-prod-name").textContent = (res && res.product_name) || "Product Label";
+          window._capturedBase64   = base64;
+          window._capturedDataUri  = dataUri;
+          window._capturedProdName = (res && res.product_name) || "label";
+          window._capturedZPL      = (res && res.zpl_data) || null;
+          // Show ZPL button only if zpl_data available
+          const zplBtn = document.getElementById("ps-btn-zpl");
+          if (zplBtn) zplBtn.style.display = window._capturedZPL ? "flex" : "none";
+          showScreen("print-screen");
+        });
+      };
+
+      // Print screen — Print button
+      const psBtnPrint = document.getElementById("ps-btn-print");
+      if (psBtnPrint) psBtnPrint.onclick = function() {
+        if (window.AndroidBridge) {
+          // Print via Android print dialog — if user saves as PDF, filename suggestion = formatted name
+          const pdfName = buildFileName("pdf");
+          window.AndroidBridge.printLabel(window._capturedDataUri, pdfName);
+        } else {
+          const win = window.open("","_blank");
+          if (win) {
+            win.document.write('<html><body style="margin:0"><img src="' + window._capturedDataUri + '" style="max-width:100%" onload="window.print();window.close();"/></body></html>');
+            win.document.close();
+          }
+        }
+        psBtnPrint.textContent = "✓ Sent to printer!";
+        setTimeout(function(){ psBtnPrint.innerHTML = "🖨️ <span>Print</span>"; }, 2000);
+      };
+
+      // Print screen — Save as PDF button
+      // Uses savePdfToDevice with formatted name: partyname_productname_lineid.pdf
+      const psBtnPdf = document.getElementById("ps-btn-pdf");
+      if (psBtnPdf) psBtnPdf.onclick = function() {
+        const pdfName = buildFileName("pdf");
+        if (window.AndroidBridge) {
+          window.AndroidBridge.savePdfToDevice(window._capturedBase64, pdfName);
+          psBtnPdf.innerHTML = "✅ <span>Saved: " + pdfName + "</span>";
+          setTimeout(function(){ psBtnPdf.innerHTML = "📄 <span>Save as PDF</span>"; hideScreen("print-screen"); }, 2500);
+        } else {
+          const win = window.open("","_blank");
+          if (win) {
+            win.document.write('<html><head><title>' + pdfName + '</title><style>@page{margin:4mm;}body{margin:0;display:flex;justify-content:center;}</style></head><body><img src="' + window._capturedDataUri + '" style="max-width:100%" onload="window.print();"/></body></html>');
+            win.document.close();
+          }
+          psBtnPdf.innerHTML = "⏳ <span>Select Save as PDF in dialog...</span>";
+          setTimeout(function(){ psBtnPdf.innerHTML = "📄 <span>Save as PDF</span>"; }, 3000);
+        }
+      };
+
+      // Print screen — Save as Image button
+      // Uses saveImage with formatted name: partyname_productname_lineid.png
+      const psBtnImg = document.getElementById("ps-btn-img");
+      if (psBtnImg) psBtnImg.onclick = function() {
+        const imgName = buildFileName("png");
+        if (window.AndroidBridge) {
+          window.AndroidBridge.saveImage(window._capturedBase64, "image/png", imgName);
+          psBtnImg.innerHTML = "✅ <span>Saved: " + imgName + "</span>";
+          setTimeout(function(){ psBtnImg.innerHTML = "🖼️ <span>Save as Image (PNG/JPG)</span>"; hideScreen("print-screen"); }, 2500);
+        } else {
+          const a = document.createElement("a");
+          a.href = window._capturedDataUri;
+          a.download = imgName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          psBtnImg.innerHTML = "✅ <span>Downloaded: " + imgName + "</span>";
+          setTimeout(function(){ psBtnImg.innerHTML = "🖼️ <span>Save as Image (PNG/JPG)</span>"; }, 2000);
+        }
+      };
+
+      // Print screen — Back button
+      const psBtnBack = document.getElementById("ps-btn-back");
+      if (psBtnBack) psBtnBack.onclick = function() { hideScreen("print-screen"); };
+
+      /* ZPL FEATURE — Commented out until client payment
+      const psBtnZpl = document.getElementById("ps-btn-zpl");
+      ... ZPL + Zebra Dialog + Settings code preserved below ...
+      function openZebraDialog(zplToPrint) { ... }
+      settings-btn, settings-save-ip, settings-back-btn handlers
+      */
+
+      /* Settings button hidden — Zebra/ZPL feature disabled
+      const settingsBtn = document.getElementById("settings-btn");
+      if (settingsBtn) settingsBtn.onclick = function() { showScreen("settings-screen"); };
+      const settingsBack = document.getElementById("settings-back-btn");
+      if (settingsBack) settingsBack.onclick = function() { hideScreen("settings-screen"); };
+      const settingsSaveIp = document.getElementById("settings-save-ip");
+      if (settingsSaveIp) settingsSaveIp.onclick = function() { alert("ZPL feature coming soon!"); };
+      */
+
+      // ── SHARE BUTTON → open Share sub-screen ──
+      const btnShare = document.getElementById("btn-share-label");
+      if (btnShare) btnShare.onclick = function() {
+        const res = S.lastProductResponse;
+        btnShare.textContent = "⏳ Loading...";
+        // Build caption
+        const lines = [];
+        if (res) {
+          lines.push("📦 " + (res.product_name||""));
+          if (res.barcode) lines.push("Barcode: " + res.barcode);
+          if (res.selling_price) lines.push("Selling Price: ₹" + res.selling_price);
+          if (res.cost_price) lines.push("Cost Price: ₹" + res.cost_price);
+          if (res.quantity) lines.push("Qty: " + res.quantity);
+          if (res.gst_percent) lines.push("GST: " + res.gst_percent + "%");
+          lines.push("PO #" + (S.bill.num||"—") + " | " + (S.bill.party||""));
+        }
+        const caption = lines.join("\n");
+        captureLabelArea(function(base64, dataUri) {
+          btnShare.textContent = "📤 Share";
+          btnShare.style.background = "linear-gradient(135deg,#1a2e5e,#2d4a8a)";
+          document.getElementById("ss-preview-img").src = dataUri;
+          document.getElementById("ss-prod-name").textContent = (res && res.product_name) || "Product Label";
+          document.getElementById("ss-caption").textContent = caption;
+          window._capturedBase64   = base64;
+          window._capturedDataUri  = dataUri;
+          window._capturedCaption  = caption;
+          window._capturedProdName = (res && res.product_name) || "label";
+          showScreen("share-screen");
+        });
+      };
+
+      // Share screen — Share via Apps (Image)
+      // Passes formatted filename so Android share sheet shows correct name + Save to Device option
+      const ssBtnShareImg = document.getElementById("ss-btn-share-img");
+      if (ssBtnShareImg) ssBtnShareImg.onclick = function() {
+        if (window.AndroidBridge) {
+          const imgName = buildFileName("png");
+          window.AndroidBridge.shareLabel(window._capturedBase64, "image/png", window._capturedCaption, imgName);
+        } else {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(window._capturedCaption).then(function(){
+              alert("Caption copied! Share the image manually.");
+            });
+          }
+        }
+        ssBtnShareImg.innerHTML = "✅ <span>Opening share sheet...</span>";
+        setTimeout(function(){ ssBtnShareImg.innerHTML = "🖼️ <span>Share via Apps (Image)</span>"; }, 2000);
+      };
+
+      // Share screen — Share via Apps (PDF)
+      // Converts the captured PNG to PDF, then opens Android share sheet (includes Save to Files/Drive)
+      const ssBtnSharePdf = document.getElementById("ss-btn-share-pdf");
+      if (ssBtnSharePdf) ssBtnSharePdf.onclick = function() {
+        if (window.AndroidBridge) {
+          const pdfName = buildFileName("pdf");
+          window.AndroidBridge.shareLabelAsPdf(window._capturedBase64, window._capturedCaption, pdfName);
+        } else {
+          // Browser fallback: open print dialog, user saves as PDF manually
+          const win = window.open("", "_blank");
+          if (win) {
+            win.document.write(
+              '<html><head><style>@page{margin:4mm;}body{margin:0;display:flex;justify-content:center;}</style></head>' +
+              '<body><img src="' + window._capturedDataUri + '" style="max-width:100%" onload="window.print();"/></body></html>'
+            );
+            win.document.close();
+          }
+        }
+        ssBtnSharePdf.innerHTML = "⏳ <span>Preparing PDF...</span>";
+        setTimeout(function(){ ssBtnSharePdf.innerHTML = "📄 <span>Share via Apps (PDF)</span>"; }, 2500);
+      };
+
+      // Share screen — Back button
+      const ssBtnBack = document.getElementById("ss-btn-back");
+      if (ssBtnBack) ssBtnBack.onclick = function() { hideScreen("share-screen"); };
+
+      // ── Helper: build smart filename — partyname_productname_lineid.ext ──
+      // Format: abc_traders_shirt_172.pdf
+      function buildFileName(ext) {
+        const res     = S.lastProductResponse;
+        // Party name: replace spaces & special chars with _ , lowercase
+        // e.g. "ABC Traders" → "abc_traders"
+        const party   = (S.bill.party || "party")
+                          .trim()
+                          .replace(/\s+/g, "_")           // spaces → _
+                          .replace(/[^a-zA-Z0-9_]/g, "")  // remove other special chars
+                          .toLowerCase();
+        // Product name: keep as-is (including dashes like Item-101)
+        // only replace spaces with _ , remove truly special chars except - and .
+        const prod    = ((res && res.product_name) || window._capturedProdName || "product")
+                          .trim()
+                          .replace(/\s+/g, "_")            // spaces → _
+                          .replace(/[^a-zA-Z0-9_\-\.]/g, ""); // keep letters, digits, _, -, .
+        const lineId  = (res && (res.po_line_id || res.line_id || res.id)) || (S.poId ? S.poId : "");
+        // Format: partyname_productname_lineid.ext
+        // e.g.  abc_traders_Item-101_456.pdf
+        return `${party}_${prod}${lineId ? "_" + lineId : ""}.${ext}`;
+      }
+
+
+      // Keep old modal close buttons working
+      const pmClose = document.getElementById("pm-close-btn");
+      if (pmClose) pmClose.onclick = () => document.getElementById("print-modal")?.classList.remove("open");
+      const smClose = document.getElementById("sm-close-btn");
+      if (smClose) smClose.onclick = () => document.getElementById("share-modal")?.classList.remove("open");
+
+      // Final bill confirm
+      const btnConfirmSave=document.getElementById("btn-confirm-save");
+      if(btnConfirmSave)btnConfirmSave.onclick=e=>{ripple(e,btnConfirmSave);S.done=true;render();};
+
+      // Product inputs
+      if(S.step===3&&S.prodState==="form"){
+        const pn=document.getElementById("pn"),ps=document.getElementById("ps"),pc=document.getElementById("pc");
+        const pq=document.getElementById("pq"),pco=document.getElementById("pco");
+        if(pn)pn.oninput=e=>{S.currentProd.name=e.target.value;};
+        if(ps)ps.oninput=e=>{S.currentProd.size=e.target.value;};
+        if(pc)pc.onchange=e=>{S.currentProd.cat=e.target.value;};
+        if(pq)pq.oninput=()=>refreshCalc();
+        if(pco)pco.oninput=()=>refreshCalc();
+        document.querySelectorAll(".gst-pill").forEach(b=>{
+          b.onclick=()=>{
+            S.currentProd.gst=b.dataset.g;
+            document.querySelectorAll(".gst-pill").forEach(x=>x.classList.remove("active"));
+            b.classList.add("active");
+            refreshCalc();
+          };
+        });
+      }
+
+      // New PO
+      const np=document.getElementById("np");
+      if(np)np.onclick=()=>{
+        // Go back to home screen — showHomeScreen() calls bindHomeScreen() internally
+        showHomeScreen();
+      };
+    }
+
+    /* ══════════════════════════════════════════
+       N8N WEBHOOK URL — paste your webhook URL here
+       Create a Webhook node in n8n, copy the URL and paste below
+       ══════════════════════════════════════════ */
+    const N8N_WEBHOOK = "https://nen-dev.goretailgo.shop/webhook/create-po";
+    const ADD_PRODUCT_WEBHOOK = "https://nen-dev.goretailgo.shop/webhook/add-product-to-po";
+
+    /* ── ADD PRODUCT TO PO — called on Confirm Product button ── */
+    async function addProductToPO() {
+      const p = S.currentProd;
+      const payload = {
+        po_id:         S.poId,
+        product_name:  p.name.trim(),
+        category_name: p.cat  || "",
+        quantity:      parseFloat(p.qty)  || 0,
+        cost_price:    parseFloat(p.cost) || 0,
+        gst_percent:   parseFloat(p.gst)  || 0,
+      };
+
+      try {
+        const res = await fetch(ADD_PRODUCT_WEBHOOK, {
+          method:  "POST",
+          headers: getAuthHeaders(),              // Bearer token + Content-Type
+          body:    JSON.stringify(payload),
+        });
+
+        let resData = {};
+        try { resData = await res.json(); } catch(e) {}
+
+        if (!res.ok) throw new Error(resData.message || `HTTP ${res.status}`);
+
+        // Success — save product locally and go to addMore screen
+        if(S.editingId){
+          const idx = S.products.findIndex(x => x.id === S.editingId);
+          if(idx > -1) S.products[idx] = {...p};
+          S.editingId = null;
+        } else {
+          S.products.push({...p});
+        }
+        // Normalize response — fix dynamic field names like "product_265" → "product_name"
+        // Also ensure zpl_data is accessible
+        if (!resData.product_name) {
+          // Look for any key starting with "product_" that has a string value
+          const dynKey = Object.keys(resData).find(k => k.startsWith("product_") && typeof resData[k] === "string");
+          if (dynKey) resData.product_name = resData[dynKey];
+        }
+        // Fallback product_name from what user entered
+        if (!resData.product_name) resData.product_name = p.name;
+
+        S.lastProductResponse = resData; // save full response — label, zpl_data, selling_price etc
+        S.currentProd    = nP();
+        S.prodApiState   = "idle";
+        S.prodApiError   = "";
+        S.prodState      = "addMore";
+        render();
+
+      } catch(err) {
+        console.warn("Add product failed:", err.message);
+        S.prodApiState = "error";
+        S.prodApiError = err.message;
+        render();
+      }
+    }
+
+    /* ── CREATE PO — calls webhook on Confirm Details screen ── */
+    async function createPO() {
+
+      // AUTH.key = full JWT token entered by user at login
+      // e.g. eyJhbGciOiJIUzI1NiJ9.eyJhY2NvdW50X2lkIjoiZDk4OW...
+      const jwt = AUTH.key || "";
+
+      // Decode account_id from JWT payload (middle part, base64)
+      let accountId = "";
+      try {
+        const payloadB64 = jwt.split(".")[1];
+        const decoded = JSON.parse(atob(payloadB64.replace(/-/g,"+").replace(/_/g,"/")));
+        accountId = decoded.account_id || "";
+      } catch(e) {
+        console.warn("[createPO] Could not decode account_id from JWT:", e.message);
+      }
+
+      const payload = {
+        account_id:  accountId,
+        gst_number:  S.bill.mobile.toUpperCase().trim(),
+        bill_number: S.bill.num,
+        party_name:  S.bill.party,
+        bill_date:   convertDateToCurl(S.bill.date),
+        transport: {
+          name:            S.tr.name              || "",
+          builty_number:   S.tr.builty            || "",
+          fare:            parseFloat(S.tr.fare)  || 0,
+          parcel_quantity: parseInt(S.tr.parcel)  || 0,
+        },
+      };
+
+      console.log("[createPO] account_id:", accountId);
+      console.log("[createPO] payload:", JSON.stringify(payload));
+
+      try {
+        const res = await fetch(N8N_WEBHOOK, {
+          method:  "POST",
+          headers: {
+            "Content-Type":  "application/json",
+            "Authorization": "Bearer " + jwt,   // JWT as-is
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const rawText = await res.text();
+        console.log("[createPO] HTTP status:", res.status);
+        console.log("[createPO] Response:", rawText);
+
+        let resData = {};
+        try { resData = JSON.parse(rawText); } catch(e) {}
+
+        if (!res.ok) throw new Error(resData.message || resData.error || `HTTP ${res.status}`);
+
+        // Accept any field that looks like a PO id
+        const poId = resData.po_id ?? resData.id ?? resData.purchase_order_id ?? resData.order_id ?? null;
+        console.log("[createPO] poId:", poId);
+
+        S.poId     = poId;
+        S.apiState = "success";
+        render();
+
+      } catch (err) {
+        console.warn("[createPO] Failed:", err.message);
+        S.apiState = "error";
+        S.apiError = err.message;
+        render();
+      }
+    }
+
+    /* ── SPLASH SCREEN ── */
+    function initSplash() {
+      // Hide app div until after login
+      document.getElementById("app").style.display = "none";
+
+      setTimeout(() => {
+        const splash = document.getElementById("splash");
+        if (splash) {
+          splash.classList.add("hide");
+          setTimeout(() => {
+            splash.style.display = "none";
+            // Check if already logged in
+            loadAuthKey();
+            if (AUTH.loggedIn) {
+              fetchCategories(); // restore categories with saved token
+              showHomeScreen();
+            } else {
+              showLoginScreen();
+              bindLoginScreen();
+            }
+          }, 850);
+        }
+      }, 2500);
+    }
+
+    initSplash();
+    // fetchCategories is now called AFTER login — not on startup (needs auth token)
+</script>
+</body>
+</html>

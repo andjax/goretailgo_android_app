@@ -1,0 +1,30 @@
+<!--<resources xmlns:tools="http://schemas.android.com/tools">-->
+<!--    &lt;!&ndash; Base application theme. &ndash;&gt;-->
+<!--    <style name="Base.Theme.PoEntry" parent="Theme.Material3.DayNight.NoActionBar">-->
+<!--        &lt;!&ndash; Customize your light theme here. &ndash;&gt;-->
+
+<!--        &lt;!&ndash; Android default splash disable &ndash;&gt;-->
+<!--        <item name="android:windowDisablePreview">true</item>-->
+<!--        <item name="android:windowBackground">@null</item>-->
+<!--    </style>-->
+
+<!--    <style name="Theme.PoEntry" parent="Base.Theme.PoEntry" />-->
+<!--</resources>-->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.PoEntry" parent="Theme.Material3.DayNight.NoActionBar">
+
+        <!-- Android default splash disable -->
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowBackground">@null</item>
+
+        <!-- Android 12+ splash screen hide karo -->
+        <item name="android:windowSplashScreenBackground">@android:color/transparent</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+        <item name="android:windowSplashScreenBrandingImage">@null</item>
+
+    </style>
+
+    <style name="Theme.PoEntry" parent="Base.Theme.PoEntry" />
+</resources>
