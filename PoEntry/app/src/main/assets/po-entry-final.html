@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
-    <title>PO Entry</title>
+    <title>PO Entry QA 27/4/3</title>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
@@ -155,9 +155,19 @@
         .grand-box{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:16px;padding:20px;display:flex;justify-content:space-between;align-items:center;margin-top:14px;box-shadow:0 8px 30px rgba(26,46,94,0.18);}
 
         /* BOTTOM BAR */
-        .bottom-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;padding:14px 20px calc(60px + env(safe-area-inset-bottom,16px));background:linear-gradient(to top,var(--bg) 70%,transparent);display:flex;gap:10px;z-index:100;}
-        .btn-back{flex:1;background:var(--btn-back-bg);border:1px solid var(--border2);border-radius:16px;padding:15px;font-size:14px;font-weight:600;color:var(--btn-back-color);cursor:pointer;font-family:'DM Sans',sans-serif;}
-        .btn-next{flex:2.5;background:var(--btn-primary);border:none;border-radius:16px;padding:15px;font-size:15px;font-weight:700;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:var(--btn-primary-shadow);position:relative;overflow:hidden;transition:opacity 0.2s;}
+        .btn-home-back{
+          width:100%;padding:13px;margin-top:8px;
+          border:1.5px solid var(--border2);border-radius:14px;
+          background:transparent;color:var(--text2);
+          font-size:14px;font-weight:600;font-family:'DM Sans',sans-serif;
+          cursor:pointer;letter-spacing:0.2px;
+          transition:color 0.2s,border-color 0.2s,background 0.2s;
+        }
+        .btn-home-back:active{background:var(--surface2);}
+        .bottom-bar-row{display:flex;gap:10px;width:100%;align-items:stretch;}
+        .bottom-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;padding:14px 20px calc(14px + env(safe-area-inset-bottom,16px));background:linear-gradient(to top,var(--bg) 70%,transparent);display:flex;flex-direction:column;gap:10px;z-index:100;}
+        .btn-back{flex:1;background:var(--btn-back-bg);border:1px solid var(--border2);border-radius:16px;padding:15px 10px;font-size:14px;font-weight:600;color:var(--btn-back-color);cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;}
+        .btn-next{flex:2.5;background:var(--btn-primary);border:none;border-radius:16px;padding:15px;font-size:15px;font-weight:700;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:var(--btn-primary-shadow);position:relative;overflow:hidden;transition:opacity 0.2s;display:flex;align-items:center;justify-content:center;}
         .btn-next:active{opacity:0.82;}
         .btn-next:active,.btn-back:active{transform:scale(0.97);}
         .btn-full{flex:1;}
@@ -468,10 +478,10 @@
     <div class="login-title">Purchase Order<br/>Management</div>
     <div class="login-sub">Enter your API key to access<br/>your purchase order system</div>
     <div class="login-card">
-        <label class="login-label">🔑 API Key</label>
+        <label class="login-label">🔑 Account ID</label>
         <div class="login-key-wrap">
             <input id="login-key-input" class="login-key-input" type="password"
-                   placeholder="Paste your JWT token here"
+                   placeholder="Paste your Account ID here"
                    autocomplete="off" autocorrect="off" spellcheck="false"/>
             <button class="login-eye" id="login-eye-btn" title="Show/Hide">👁️</button>
         </div>
@@ -480,7 +490,7 @@
             Sign In →
         </button>
     </div>
-    <div class="login-hint">Contact your administrator to get your API key.<br/>Key is stored securely on this device.</div>
+    <div class="login-hint">Enter the Account ID provided by your administrator.<br/>Your identity will be verified automatically.</div>
 </div>
 
 <!-- HOME SCREEN -->
@@ -569,10 +579,10 @@
             </button>
         </div>
         <!-- Back button -->
-        <button id="ps-btn-back" style="width:100%;padding:15px;border:1.5px solid rgba(26,46,94,0.18);border-radius:16px;background:transparent;color:var(--text2);font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:14px;">
+        <button id="ps-btn-back" style="width:100%;padding:15px;border:1.5px solid rgba(26,46,94,0.18);border-radius:16px;background:transparent;color:var(--text2);font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:12px;">
             ← Back
         </button>
-        <div style="font-size:12px;color:var(--text3);text-align:center;margin-top:10px;line-height:1.6;">
+        <div style="font-size:12px;color:var(--text3);text-align:center;margin-top:12px;line-height:1.6;">
             After Print / Save as PDF dialog closes,<br/>press <b>← Back</b> above to return here.
         </div>
     </div>
@@ -604,7 +614,7 @@
             </button>
         </div>
         <!-- Back button -->
-        <button id="ss-btn-back" style="width:100%;padding:15px;border:1.5px solid rgba(26,46,94,0.18);border-radius:16px;background:transparent;color:var(--text2);font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;">
+        <button id="ss-btn-back" style="width:100%;padding:15px;border:1.5px solid rgba(26,46,94,0.18);border-radius:16px;background:transparent;color:var(--text2);font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:12px;">
             ← Back
         </button>
     </div>
@@ -712,9 +722,41 @@
     }
 
 
+    /* ── JWT SIGNER (Web Crypto API — works in Android WebView) ──
+       Secret = account_id itself (verified from API token analysis)
+       Algorithm: HS256
+       ─────────────────────────────────────────────────────────── */
+    async function buildSignedJWT(payload, secret) {
+      const b64url = str => btoa(unescape(encodeURIComponent(
+        typeof str === 'string' ? str : JSON.stringify(str)
+      ))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+
+      const header  = b64url('{"alg":"HS256"}');
+      const body    = b64url(JSON.stringify(payload));
+      const data    = `${header}.${body}`;
+
+      // Sign with HMAC-SHA256 using Web Crypto
+      const enc     = new TextEncoder();
+      const keyData = enc.encode(secret);
+      const msgData = enc.encode(data);
+
+      const cryptoKey = await crypto.subtle.importKey(
+        "raw", keyData,
+        { name: "HMAC", hash: "SHA-256" },
+        false, ["sign"]
+      );
+      const sigBuf  = await crypto.subtle.sign("HMAC", cryptoKey, msgData);
+      const sigArr  = Array.from(new Uint8Array(sigBuf));
+      const sig     = btoa(String.fromCharCode(...sigArr))
+                        .replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+
+      return `${data}.${sig}`;
+    }
+
+
     /* ── AUTH HEADERS HELPER ──
-       AUTH.key = full JWT token entered by user at login
-       Just pass it directly as Bearer token — no building needed
+       AUTH.key = full signed JWT token
+       Pass directly as Bearer token in every API call
        ─────────────────────────────────────────────────────────── */
     function getAuthHeaders(includeContentType = true) {
       const headers = { "Authorization": "Bearer " + (AUTH.key || "") };
@@ -848,31 +890,40 @@
 
         if (!key) {
           input.classList.add("err");
-          errEl.textContent = "Please enter your API key";
+          errEl.textContent = "Please enter your Account ID";
+          return;
+        }
+        if (key.length < 8) {
+          input.classList.add("err");
+          errEl.textContent = "❌ Invalid Account ID";
           return;
         }
 
-        // Loading state
         btn.textContent = "⏳ Verifying...";
         btn.classList.add("loading");
 
-        // ── AUTH: accept any non-empty key as account_id ──
-        // JWT is built client-side from account_id
-        // Backend validates JWT on each API call — no separate auth endpoint needed
-        // TODO: add dedicated /auth/login webhook when backend provides one
-        setTimeout(function() {
-          saveAuthKey(key);
+        // ── JWT SIGNING ──
+        // Secret key = account_id itself (confirmed from curl token analysis)
+        // Algorithm: HS256
+        try {
+          const jwt = await buildSignedJWT({ account_id: key }, key);
+          saveAuthKey(jwt);
           btn.textContent = "✓ Authenticated!";
-          catsLoaded = false;
-          catsLoading = false;
-          fetchCategories(); // pre-fetch with new token
+          catsLoaded = false; catsLoading = false;
+          fetchCategories();
           setTimeout(function() {
             btn.textContent = "Sign In →";
             btn.classList.remove("loading");
             input.value = "";
             showHomeScreen();
           }, 600);
-        }, 700);
+        } catch(e) {
+          btn.textContent = "Sign In →";
+          btn.classList.remove("loading");
+          input.classList.add("err");
+          errEl.textContent = "❌ Could not authenticate. Check your Account ID.";
+          console.error("JWT sign error:", e);
+        }
       };
     }
 
@@ -998,8 +1049,11 @@
     function bottomBar(){
       if(S.step===2||S.step===3||S.step===4)return"";
       return`<div class="bottom-bar">
-        ${S.step>0?`<button class="btn-back" id="bb">← Back</button>`:""}
-        <button class="btn-next${S.step===0?" btn-full":""}" id="bn">Continue →</button>
+        <div class="bottom-bar-row">
+          ${S.step>0?`<button class="btn-back" id="bb">← Back</button>`:""}
+          <button class="btn-next${S.step===0?" btn-full":""}" id="bn">Continue →</button>
+        </div>
+        ${S.step===0?`<button class="btn-home-back" id="bh">← Back to Home</button>`:""}
       </div>`;
     }
 
@@ -1288,40 +1342,39 @@
       const savedProds=S.products;
       const res=S.lastProductResponse;
 
-      // Debug — log what API returned so we can see in Android logcat
-      console.log("[Label] lastProductResponse:", JSON.stringify(res ? {
-        product_name: res.product_name,
-        has_label_uri: !!res.label_image_data_uri,
-        label_uri_length: res.label_image_data_uri ? res.label_image_data_uri.length : 0,
-        has_zpl: !!res.zpl_data,
-        selling_price: res.selling_price,
-        barcode: res.barcode
-      } : null));
+      // _resolvedLabelUri is set by addProductToPO() after Labelary fetch completes
+      const labelUri = res && res._resolvedLabelUri ? res._resolvedLabelUri : null;
+      const hasZpl   = res && !!(res.zpl_data || res.zpLData || res.zplData || res.zpl);
+
+      console.log("[Label QA] resolved:", labelUri ? "YES (" + labelUri.length + " chars)" : (hasZpl ? "ZPL present but Labelary pending/failed" : "NO ZPL in response"));
 
       // Build label card
       const labelCard = res ? `
       <div class="r-card" style="margin-bottom:14px;border-color:rgba(14,158,110,0.3);overflow:hidden;">
         <div class="r-title green" style="margin-bottom:12px;">✅ Product Added Successfully</div>
 
-        <!-- labelArea — screenshotted by html2canvas for print/share -->
+        <!-- labelArea — captured by html2canvas for Print / Share -->
         <div id="labelArea" style="background:#fff;padding:12px;border-radius:10px;margin-bottom:12px;min-height:60px;display:flex;align-items:center;justify-content:center;">
-          ${res.label_image_data_uri
-            ? `<img id="label-img-main" src="${res.label_image_data_uri}" alt="Product Label"
-                 style="max-width:100%;height:auto;display:block;border-radius:6px;"
-                 onload="document.getElementById('label-load-status').textContent='✓ Label ready';document.getElementById('label-load-status').style.color='var(--green)';"
-                 onerror="document.getElementById('label-load-status').textContent='⚠ Label image failed to load';document.getElementById('label-load-status').style.color='var(--red)';"/>`
-            : `<div style="padding:20px;text-align:center;background:#f5f6fa;border-radius:8px;border:1px solid #e0e4f0;width:100%;">
-                 <div style="font-size:16px;font-weight:700;color:#1a2e5e;margin-bottom:8px;">${esc(res.product_name||"")}</div>
-                 ${res.barcode?`<div style="font-family:monospace;font-size:13px;color:#6b7a99;margin-bottom:6px;">${esc(res.barcode)}</div>`:""}
-                 ${res.selling_price?`<div style="font-size:18px;font-weight:800;color:#e8630a;">MRP: ₹${res.selling_price}</div>`:""}
-                 <div style="font-size:11px;color:var(--red);margin-top:8px;">No label image in API response</div>
-               </div>`
+          ${labelUri
+            ? `<img id="label-img-main" src="${labelUri}" alt="Product Label"
+                   style="max-width:100%;height:auto;display:block;border-radius:6px;"/>`
+            : hasZpl
+              ? `<div style="padding:24px;text-align:center;width:100%;">
+                   <div style="font-size:13px;color:var(--text2);margin-bottom:10px;">Generating label…</div>
+                   <div style="width:36px;height:36px;border-radius:50%;border:3px solid rgba(26,46,94,0.12);border-top-color:var(--orange);animation:spin 0.8s linear infinite;margin:0 auto;"></div>
+                 </div>`
+              : `<div style="padding:20px;text-align:center;background:#f5f6fa;border-radius:8px;border:1px solid #e0e4f0;width:100%;">
+                   <div style="font-size:16px;font-weight:700;color:#1a2e5e;margin-bottom:8px;">${esc(res.product_name||"")}</div>
+                   ${res.barcode?`<div style="font-family:monospace;font-size:13px;color:#6b7a99;margin-bottom:6px;">${esc(res.barcode)}</div>`:""}
+                   ${res.selling_price?`<div style="font-size:18px;font-weight:800;color:#e8630a;">MRP: \u20B9${res.selling_price}</div>`:""}
+                   <div style="font-size:11px;color:var(--text3);margin-top:8px;">No ZPL in API response — check console</div>
+                 </div>`
           }
         </div>
 
-        <!-- Load status indicator -->
-        <div id="label-load-status" style="font-size:11px;color:var(--text3);text-align:center;margin-bottom:10px;">
-          ${res.label_image_data_uri ? "⏳ Loading label..." : ""}
+        <!-- status line -->
+        <div id="label-load-status" style="font-size:11px;color:var(--green);text-align:center;margin-bottom:10px;">
+          ${labelUri ? "✓ Label ready" : ""}
         </div>
 
         <!-- Print and Share buttons -->
@@ -1364,9 +1417,9 @@
         <div class="r-div"></div>
         <div style="display:flex;justify-content:space-between;font-weight:800;color:var(--green);font-size:17px;"><span>Products Total</span><span>${inr(gt.total)}</span></div>
       </div>
-      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:120px;">
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:120px;">
         <button class="btn-orange" id="btn-add-one-more" style="width:100%;padding:16px;font-size:15px;">+ Add Another Product</button>
-        <button class="btn-green" id="btn-no-more" style="width:100%;padding:14px;font-size:15px;font-weight:700;">✦ Confirm &amp; Save</button>
+        <button class="btn-green" id="btn-no-more" style="width:100%;padding:16px;font-size:15px;font-weight:700;">✦ Confirm &amp; Save</button>
       </div>`;
     }
 
@@ -1578,7 +1631,9 @@
       // step 0 back/next
       const bb=document.getElementById("bb");
       const bn=document.getElementById("bn");
+      const bh=document.getElementById("bh");
       if(bb)bb.onclick=()=>{S.step--;render();};
+      if(bh)bh.onclick=()=>{ showHomeScreen(); };
       if(bn)bn.onclick=e=>{
         ripple(e,bn);
         if(S.step===0){
@@ -2020,12 +2075,40 @@
         // Fallback product_name from what user entered
         if (!resData.product_name) resData.product_name = p.name;
 
-        S.lastProductResponse = resData; // save full response — label, zpl_data, selling_price etc
+        S.lastProductResponse = resData;
         S.currentProd    = nP();
         S.prodApiState   = "idle";
         S.prodApiError   = "";
         S.prodState      = "addMore";
-        render();
+
+        // ── ZPL → PNG via Labelary (direct, bypasses N8N image issues) ──
+        const zplRaw = resData.zpl_data || resData.zpLData || resData.zplData || resData.zpl || "";
+        if (zplRaw) {
+          render(); // show screen immediately with spinner
+          try {
+            const labelUrl = "https://api.labelary.com/v1/printers/8dpmm/labels/1.97x1.18/0/"
+                             + encodeURIComponent(zplRaw);
+            const imgRes = await fetch(labelUrl);
+            if (imgRes.ok) {
+              const blob = await imgRes.blob();
+              const dataUri = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload  = () => resolve(reader.result);
+                reader.onerror = () => reject(new Error("FileReader failed"));
+                reader.readAsDataURL(blob);
+              });
+              S.lastProductResponse._resolvedLabelUri = dataUri;
+            } else {
+              console.warn("[ZPL->PNG] Labelary HTTP", imgRes.status);
+            }
+          } catch(e) {
+            console.warn("[ZPL->PNG] Labelary fetch failed:", e.message);
+          }
+          render(); // re-render: image ready, or fallback if Labelary failed
+        } else {
+          console.warn("[ZPL->PNG] No ZPL field found in API response. Keys:", Object.keys(resData).join(", "));
+          render();
+        }
 
       } catch(err) {
         console.warn("Add product failed:", err.message);
