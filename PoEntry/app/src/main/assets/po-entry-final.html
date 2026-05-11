@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
-    <title>PO Entry QA 27/4/3</title>
+    <title>PO Entry</title>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
@@ -685,7 +685,7 @@
 <div id="toast"></div>
 <div id="app"></div>
 <script>
-    const CATS_API = "https://nen-dev.goretailgo.shop/webhook/pos-categories";
+    const CATS_API = "https://nen-prod.goretailgo.shop/webhook/pos-categories";
     let CATS = [];
     let catsLoaded = false;
     let catsLoading = false;
@@ -693,7 +693,7 @@
     /* ══════════════════════════════════════════════════════════════
        AUTH STATE — must be declared before any fetch calls
        ══════════════════════════════════════════════════════════════ */
-    const TEST_API_KEY = "d989cc1160889da518efd960d0b6ad27bc747505";
+    const TEST_API_KEY = "eyJhbGciOiJIUzI1NiJ9.eyJhY2NvdW50X2lkIjoiYWRpbndtYXJxZTJjMTY0ajRpYnJ1eDY3cHdxc3FleDhvejRya3N3aiJ9.3F8031a-yN4f_2bIp3eZVu_fWF40JjCZx5z5Wy3Qh8U";
     const AUTH_STORAGE_KEY = "po_api_key";
 
     let AUTH = {
@@ -2030,8 +2030,8 @@
        N8N WEBHOOK URL — paste your webhook URL here
        Create a Webhook node in n8n, copy the URL and paste below
        ══════════════════════════════════════════ */
-    const N8N_WEBHOOK = "https://nen-dev.goretailgo.shop/webhook/create-po";
-    const ADD_PRODUCT_WEBHOOK = "https://nen-dev.goretailgo.shop/webhook/add-product-to-po";
+    const N8N_WEBHOOK = "https://nen-prod.goretailgo.shop/webhook/create-po";
+    const ADD_PRODUCT_WEBHOOK = "https://nen-prod.goretailgo.shop/webhook/add-product-to-po";
 
     /* ── ADD PRODUCT TO PO — called on Confirm Product button ── */
     async function addProductToPO() {
